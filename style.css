@@ -935,6 +935,9 @@ body, #panel-scroll { background: radial-gradient(120% 60% at 50% 0%, #141c28, v
 .plate-tags { display: flex; gap: 4px; }
 .ptag { font: 800 9px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 6px; border-radius: 5px; background: rgba(6, 9, 14, 0.75); }
 .ptag.poison { color: #a7f07a; }
+.ptag.burn { color: #ff9a5a; }
+.ptag.slow { color: #e8c874; }
+.ptag.root { color: #9fd38a; }
 .ptag.focus { color: #ffd75a; }
 .foe-plate { align-items: stretch; }
 .foe-name { display: flex; justify-content: flex-end; align-items: center; gap: 6px; min-width: 0; }
