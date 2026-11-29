@@ -171,7 +171,7 @@ b { font-weight: 700; }
 .cb-hold { background: #151a24; border: 1px solid #2a3344; border-radius: 4px; padding: 3px 8px; font: bold 10px var(--font); color: #cbd5e1; }
 .cb-hold.on { border-color: #f59e0b; color: #fbbf24; }
 
-#skill-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px 10px 8px; background: #0c0e13; }
+#skill-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px 10px 8px; background: #0c0e13; }
 .skill {
   position: relative;
   display: flex;
@@ -184,6 +184,8 @@ b { font-weight: 700; }
   background: linear-gradient(180deg, #151a24, #0d1118);
 }
 .skill.ready { border-color: var(--c); box-shadow: 0 0 8px color-mix(in srgb, var(--c) 40%, transparent); }
+.skill.running { border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, #12151c); box-shadow: 0 0 12px color-mix(in srgb, var(--c) 60%, transparent); }
+.skill.running small { color: var(--c); }
 .sk-ico {
   width: 28px;
   height: 28px;
@@ -560,7 +562,7 @@ b.bad { color: #ff6b6b; }
 .kit-piece b { color: var(--c); }
 .kit-piece .muted { font-size: 11px; }
 .icard-grants { display: block; font-size: 10px; color: var(--c); margin-top: 2px; }
-.tree-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 8px; }
+.tree-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 8px; }
 .tree-tab { border: 1px solid #2c3540; background: #151b22; color: #cfd6de; border-radius: 6px; padding: 5px 2px; font-weight: 700; font-size: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
 .tree-tab small { font-size: 10px; opacity: 0.7; font-weight: 500; }
 .tree-tab.on { border-color: var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 12%, #151b22); }
@@ -1106,6 +1108,24 @@ body, #panel-scroll { background: radial-gradient(120% 60% at 50% 0%, #141c28, v
 .wb-stat > small:first-child { font: 800 9px var(--font); letter-spacing: 0.14em; text-transform: uppercase; color: #7d8799; }
 .wb-stat b { font: 700 14px var(--font); color: #e9e1cd; }
 .wb-stat b.wb-trick { font-weight: 600; color: #cfc3a6; }
+.wb-squad { margin: 8px 0 10px; padding: 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); }
+.wb-squad-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
+.wb-slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.wb-slot { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 6px 4px; border-radius: 10px; background: rgba(8, 12, 18, 0.6); border: 1px solid color-mix(in srgb, var(--c, #3a4556) 45%, transparent); color: inherit; font: inherit; cursor: pointer; text-align: center; }
+.wb-slot.picked { box-shadow: inset 0 0 0 1px var(--c); }
+.wb-slot.empty { justify-content: center; min-height: 92px; border-style: dashed; color: #6b7280; cursor: default; }
+.wb-slot .wb-art { width: 48px; height: 48px; }
+.wb-slot b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 10.5px var(--font); color: #e9e1cd; }
+.wb-slot small { font: 600 9.5px/1.25 var(--font); color: #a8a29e; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.wb-syn { display: flex; gap: 8px; align-items: baseline; margin-top: 8px; padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, var(--c) 12%, transparent); border-left: 3px solid var(--c); font: 600 11.5px var(--font); color: #cfd6e2; }
+.wb-syn b { flex: none; color: var(--c); }
+.wb-fieldline.on b { color: #f5dc9c; }
+.sq-syn { pointer-events: auto; white-space: nowrap; padding: 4px 8px; border-radius: 9px; font: 800 10.5px var(--font); color: #cfe8ff; background: rgba(8, 12, 18, 0.78); border: 1px solid rgba(115, 190, 220, 0.5); }
+.wb-bonuses { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 3px; }
+.wb-bonuses li { display: flex; gap: 8px; align-items: baseline; font: 600 12px var(--font); color: #6b7280; }
+.wb-bonuses li.on { color: #e9e1cd; }
+.wb-bl-lv { flex: none; min-width: 38px; padding: 1px 5px; border-radius: 5px; text-align: center; font: 800 10px var(--font); color: #7d8799; background: rgba(255, 255, 255, 0.04); }
+.wb-bonuses li.on .wb-bl-lv { color: #0a0f16; background: var(--c); }
 .wb-sheet .row { display: flex; gap: 8px; margin-top: 12px; }
 .wb-sheet .row .btn { flex: 1; min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; }
 
@@ -1546,9 +1566,9 @@ img.cur.altar-star { width: 58px; height: 58px; margin: 0; filter: drop-shadow(0
 
   /* skills: round buttons in the bottom corners */
   #skill-bar { position: absolute; z-index: 2; left: 10px; right: 10px; bottom: 10px; display: flex; gap: 10px; padding: 0; background: none; pointer-events: none; }
-  #skill-bar .skill { pointer-events: auto; position: relative; width: 52px; height: 52px; min-height: 0; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; box-shadow: none; }
-  #skill-bar .skill:nth-child(3) { margin-left: auto; }
-  #skill-bar .sk-ico { position: relative; width: 52px; height: 52px; border: 2px solid color-mix(in srgb, var(--c) 45%, #1a2230); background: #0d131c; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6); overflow: hidden; }
+  #skill-bar .skill { pointer-events: auto; position: relative; width: 46px; height: 46px; min-height: 0; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; box-shadow: none; }
+  #skill-bar .skill:nth-child(4) { margin-left: auto; }
+  #skill-bar .sk-ico { position: relative; width: 46px; height: 46px; border: 2px solid color-mix(in srgb, var(--c) 45%, #1a2230); background: #0d131c; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6); overflow: hidden; }
   #skill-bar .sk-ico::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(rgba(0, 0, 0, 0.66) var(--cd), transparent 0); }
   #skill-bar .sk-ico .ico { width: 22px; height: 22px; }
   #skill-bar .skill.ready .sk-ico { border-color: color-mix(in srgb, var(--c) 80%, #fff); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 55%, transparent), 0 3px 10px rgba(0, 0, 0, 0.6); }
@@ -1589,7 +1609,7 @@ img.cur.altar-star { width: 58px; height: 58px; margin: 0; filter: drop-shadow(0
 }
 
 /* ---------- The squad's portraits: top left, under the hero's plate, above where the squad stands ---------- */
-#squad-bar { position: absolute; z-index: 2; left: 8px; top: calc(8px + var(--plates-h, 50px)); display: flex; align-items: center; gap: 6px; pointer-events: none; }
+#squad-bar { position: absolute; z-index: 2; left: 8px; top: calc(8px + var(--plates-h, 50px)); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; right: 70px; pointer-events: none; }
 #squad-bar:empty { display: none; }
 .sq { pointer-events: auto; position: relative; width: 40px; height: 40px; padding: 0; border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--c) 55%, #1a2230); background: rgba(8, 12, 18, 0.78); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); overflow: visible; transition: transform 0.12s, border-color 0.12s; }
 .sq img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; border-radius: 8px; }
@@ -3220,3 +3240,43 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
 #game-container[data-panel='full'] .plate-purse { display: none; }
 .hero-plate .plate-purse { grid-column: 1 / -1; grid-row: 3; width: max-content; margin-top: 1px; padding-left: 4px; }
 .hero-plate .plate-wb { grid-row: 4; }
+/* The Vault's stage picker: pick where the Warden stands (up to your best); a kill drops there */
+.vf-stage { margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: #0d131c; border: 1px solid #263244; display: grid; gap: 8px; }
+.vs-head { display: flex; align-items: baseline; gap: 6px; }
+.vs-head span { display: inline-flex; align-items: center; gap: 5px; font: 700 12px var(--font); color: #9fb0c6; }
+.vs-head span svg { width: 14px; height: 14px; }
+.vs-head b { font: 400 20px/1 var(--display); letter-spacing: 0.03em; color: #ffe08a; margin-left: auto; }
+.vs-head small { color: #7d8aa0; font-size: 11px; }
+.vs-range { width: 100%; accent-color: #e9c766; margin: 0; }
+.vs-btns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.vs-step { height: 32px; border-radius: 9px; background: #151d2a; border: 1px solid #2c394d; color: #e6edf7; font: 800 12px var(--font); }
+.vs-step:disabled { opacity: 0.4; }
+.vs-step:active:not(:disabled) { transform: scale(0.95); }
+.vf-stage > small { font-size: 11px; line-height: 1.35; }
+
+/* The stage box and steps that scale with the best stage */
+.vs-num { margin-left: auto; width: 9.5ch; min-width: 0; height: 30px; padding: 0 8px; border-radius: 8px; background: #151d2a; border: 1px solid #3a4a62; color: #ffe08a; font: 400 18px/1 var(--display); letter-spacing: 0.03em; text-align: right; -moz-appearance: textfield; }
+.vs-num::-webkit-outer-spin-button, .vs-num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.vs-num:focus { outline: 2px solid #e9c766; outline-offset: 1px; }
+.vs-btns { grid-template-columns: repeat(calc(var(--n, 1) * 2), 1fr); }
+.vs-btns.vs-ends { grid-template-columns: 1fr 1fr; }
+.vs-step { padding: 0 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .vs-btns { grid-template-columns: repeat(var(--n, 1), 1fr); } .vs-btns.vs-ends { grid-template-columns: 1fr 1fr; } }
+
+/* The Vault picker's practice-fight button and its note */
+.vs-step.vs-beat { display: inline-flex; align-items: center; justify-content: center; gap: 5px; color: #1a1406; background: linear-gradient(180deg, #ffd66b, #e0a52c); border-color: #ffe39a; }
+.vs-step.vs-beat svg { width: 14px; height: 14px; }
+.vs-beat-note { font-size: 11px; line-height: 1.35; color: #cdd6e3; }
+.vs-beat-note b { color: #ffe08a; }
+
+/* SAQ World's slot attunement badge on the Forge's slot tiles */
+.tile-tune { position: absolute; right: 3px; bottom: 3px; z-index: 1; display: inline-flex; align-items: center; gap: 1px; min-width: 19px; height: 15px; padding: 0 4px 0 3px; box-sizing: border-box; font: 800 9px/1 var(--font); font-style: normal; letter-spacing: -0.02em; color: #f3e1b0; background: linear-gradient(#4a3a1f, #2b2213); border: 1.5px solid #c9a65c; border-radius: 9px; box-shadow: 0 0 0 1.5px #0c1219; pointer-events: none; }
+.tile-tune .ico { width: 8px; height: 8px; fill: #e9c766; stroke: none; }
+.tile-tune.wide { font-size: 8px; letter-spacing: -0.05em; padding: 0 2px; }
+.fc-note { margin: 4px 0 8px; font-size: 11px; line-height: 1.35; color: #9aa6b8; }
+
+/* The stage's kills as a plain count under the stage wheel */
+.sw-count { display: inline-flex; align-items: center; gap: 3px; height: 16px; padding: 0 7px; border-radius: 8px; background: rgba(8, 12, 18, 0.72); box-shadow: 0 0 0 1.5px var(--outline); font: 800 10px/1 var(--font); color: #aab3c2; font-variant-numeric: tabular-nums; }
+.sw-count b { color: #fff; }
+.sw-count b.boss { color: #ff8a7a; letter-spacing: 0.08em; text-transform: uppercase; }
+.sw-count .ico { width: 11px; height: 11px; color: #cdb98a; }
