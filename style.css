@@ -3152,21 +3152,6 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
 .wv-dots u { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
 .wv-dots u.on { background: #ffd75a; }
 
-/* While a boss is up on a phone. Usually the boss panel tucks in under the plates and the wallet,
-   then the Warband's portraits, step down under it, each under the last. On a tall battlefield
-   (.boss-low: the panel down) the wallet, portraits, Auto and Hold stay where they always are and the
-   boss panel goes under all of them, centred in the sky (main.js sets --boss-top). */
-@media (orientation: portrait) and (max-width: 600px) {
-  #canvas-container.boss-up { --boss-tuck: calc(8px + var(--plates-h, 50px) - 14px); }
-  #canvas-container.boss-up #foe-plate.boss-bar.world-boss { top: var(--boss-tuck); }
-  #canvas-container.boss-up #control-bar { top: calc(var(--boss-tuck) + var(--boss-h, 60px) + 2px); }
-  #canvas-container.boss-up #squad-bar { top: calc(var(--boss-tuck) + var(--boss-h, 60px) + 2px + 42px + 6px); }
-  #canvas-container.boss-up .hud-modes { top: calc(var(--boss-tuck) + var(--boss-h, 60px) + 4px); }
-  #canvas-container.boss-up.boss-low #foe-plate.boss-bar.world-boss { top: var(--boss-top); }
-  #canvas-container.boss-up.boss-low #control-bar { top: calc(8px + var(--plates-h, 50px) + 6px); }
-  #canvas-container.boss-up.boss-low #squad-bar { top: calc(8px + var(--plates-h, 50px) + 6px + 46px + 8px); }
-  #canvas-container.boss-up.boss-low .hud-modes { top: calc(8px + var(--plates-h, 50px) + 4px); }
-}
 
 /* The field flag on a Warband row and card: lit when the player picked the recruit, outlined when it
    holds an open spot on its level, dim when it is not on the field. */
@@ -3181,3 +3166,21 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
 .wb-field-btn { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; }
 .wb-field-btn svg { width: 16px; height: 16px; }
 .wb-field-btn.on { color: #1a1406; background: linear-gradient(180deg, #ffd66b, #e0a52c); border-color: #ffe39a; }
+
+/* The boss panel became the bar over the boss's head (scene.js). */
+#foe-plate { display: none !important; }
+/* On a phone the skills sit in a tray along the bottom of the battlefield: three pills (icon, name,
+   cooldown) instead of round buttons standing in the fight's corners. */
+@media (orientation: portrait) and (max-width: 600px) {
+  #skill-bar { left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px 8px 7px; background: linear-gradient(180deg, rgba(12, 18, 27, 0.88), #0b1017); border-top: 1px solid rgba(201, 163, 90, 0.28); box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.35); pointer-events: auto; }
+  #skill-bar .skill, #skill-bar .skill:nth-child(3) { width: auto; height: 42px; margin: 0; display: flex; align-items: center; gap: 7px; padding: 0 8px 0 3px; border-radius: 21px; background: #121a25; border: 1px solid #263244; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
+  #skill-bar .skill.ready { border-color: color-mix(in srgb, var(--c) 70%, #263244); box-shadow: 0 0 10px color-mix(in srgb, var(--c) 35%, transparent), 0 2px 6px rgba(0, 0, 0, 0.45); }
+  #skill-bar .sk-ico, #skill-bar .skill .sk-ico { flex: none; width: 36px; height: 36px; border-radius: 50%; border-width: 1.5px; box-shadow: none; }
+  #skill-bar .skill.ready .sk-ico { box-shadow: 0 0 8px color-mix(in srgb, var(--c) 55%, transparent); }
+  #skill-bar .sk-ico .ico { width: 18px; height: 18px; }
+  #skill-bar .sk-text { position: static; inset: auto; left: auto; bottom: auto; transform: none; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+  #skill-bar .sk-text b { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 11px/1.1 var(--font); color: #eef2f8; }
+  #skill-bar .sk-text small, #skill-bar .skill.locked small { position: static; display: block; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font: 800 10px/1.1 var(--font); letter-spacing: 0; color: #9fb0c6; text-shadow: none; white-space: nowrap; }
+  #skill-bar .skill.ready small { display: block; color: color-mix(in srgb, var(--c) 75%, #fff); }
+  #skill-bar kbd { display: none; }
+}
