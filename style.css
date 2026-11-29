@@ -2416,21 +2416,7 @@ button.sc-emblem { cursor: pointer; font: inherit; color: inherit; padding: 0; }
 .sack-note .ico { flex: 0 0 auto; width: 13px; height: 13px; margin-top: 1px; color: #c9a35a; }
 
 /* Slim tips: a short battlefield gets one line; a tap opens the text */
-.tip-more { display: none; color: #8792a5; }
-.tip-more .ico { width: 14px; height: 14px; }
-#tip.slim .tip-card { align-items: center; gap: 8px; padding: 6px 6px 8px 7px; cursor: pointer; }
-#tip.slim .tip-ico { width: 24px; height: 24px; border-radius: 7px; }
-#tip.slim .tip-ico .ico { width: 14px; height: 14px; }
-#tip.slim .tip-body { display: flex; align-items: center; gap: 6px; min-width: 0; }
-#tip.slim .tip-body b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#tip.slim .tip-more { display: grid; place-items: center; }
-#tip.slim .tip-body p { display: none; }
-#tip.slim .tip-go { margin: 0 0 0 auto; padding: 2px 9px; }
-#tip.slim.open .tip-card { align-items: start; cursor: default; }
-#tip.slim.open .tip-body { display: block; }
-#tip.slim.open .tip-body p { display: block; }
-#tip.slim.open .tip-more { display: none; }
-#tip.slim.open .tip-go { margin-top: 6px; }
+
 
 /* Challenge: its own spot, bottom centre of the battlefield */
 #challenge { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); pointer-events: none; animation: challenge-in 0.35s cubic-bezier(0.2, 1.3, 0.4, 1); }
@@ -3124,3 +3110,17 @@ img, svg { -webkit-user-drag: none; }
 html, body { touch-action: manipulation; }
 /* typing boxes need selection to take text on iPhone; no callout menu there either */
 input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-callout: none; }
+
+/* a gear tile's rarity in stars, top right, in the rarity's colour */
+.tile .tile-stars { position: absolute; top: 3px; right: 3px; display: inline-flex; align-items: center; gap: 1px; padding: 1px 3px 1px 4px; border-radius: 5px; background: rgba(0, 0, 0, 0.6); font: 400 9.5px/1.15 var(--display); font-style: normal; color: var(--r); pointer-events: none; }
+.tile .tile-stars .ico { width: 9px; height: 9px; fill: currentColor; stroke: none; }
+
+/* On a phone the tip sits on the left of the battlefield with its full text, never a one-line stub. */
+#tip.phone { left: 10px; width: min(320px, calc(100% - 84px)); } /* clear of Auto and Hold on the right */
+#tip.phone .tip-card { align-items: center; gap: 10px; }
+#tip .tip-body { min-width: 0; }
+
+/* Loot flying to the wallet: coins and soul drops burst from a fallen enemy and streak into the counters. */
+#loot-fx { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.loot-bit { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; object-fit: contain; will-change: transform, opacity; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.55)) drop-shadow(0 0 4px rgba(255, 215, 90, 0.55)); }
+.loot-bit.soul { width: 16px; height: 16px; margin: -8px 0 0 -8px; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.55)) drop-shadow(0 0 5px rgba(190, 120, 255, 0.7)); }
