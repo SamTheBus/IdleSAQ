@@ -3124,3 +3124,41 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
 #loot-fx { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
 .loot-bit { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; object-fit: contain; will-change: transform, opacity; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.55)) drop-shadow(0 0 4px rgba(255, 215, 90, 0.55)); }
 .loot-bit.soul { width: 16px; height: 16px; margin: -8px 0 0 -8px; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.55)) drop-shadow(0 0 5px rgba(190, 120, 255, 0.7)); }
+
+/* Settings: the sound volume row */
+.seg-row.vol { margin: 4px 0 12px; }
+.seg-row.vol .seg { padding: 7px 0; font-size: 12px; }
+.seg-row.vol .seg.on { color: #1b1408; background: linear-gradient(180deg, #ffe08a, #f2b232); border-color: #06090d; }
+
+/* Flying loot, take two: smaller, with a hard dark outline (cel-shaded, like the rest of the art). */
+.loot-bit, .loot-bit.soul { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; filter: drop-shadow(1px 0 0 #0b1015) drop-shadow(-1px 0 0 #0b1015) drop-shadow(0 1px 0 #0b1015) drop-shadow(0 -1px 0 #0b1015) drop-shadow(0 1.5px 0 rgba(0, 0, 0, 0.45)); }
+.loot-bit.soul { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+
+/* The wallet, take three: a solid outlined plate that reads over any sky, and a button: a tap cycles
+   gold and souls, damage per second, gold per minute and kills per minute (the dots say which). */
+.purse.wallet { position: relative; font: inherit; color: inherit; cursor: pointer; gap: 6px; padding: 5px 13px 9px 7px; border-radius: 14px; background: linear-gradient(180deg, rgba(20, 27, 38, 0.92), rgba(9, 13, 20, 0.92)); border: 2px solid #06090d; box-shadow: inset 0 0 0 1px rgba(201, 163, 90, 0.35), 0 3px 0 rgba(0, 0, 0, 0.45); }
+.purse.wallet:active { transform: translateY(1px); }
+#control-bar .purse.wallet { background: linear-gradient(180deg, rgba(20, 27, 38, 0.92), rgba(9, 13, 20, 0.92)); padding: 5px 13px 9px 7px; }
+.purse.wallet b { font-size: 20px; }
+.purse.wallet small { font: 400 13px/1 var(--display); color: #e9e1cd; letter-spacing: 0.02em; text-shadow: 0 1.5px 0 #000; }
+.purse.wallet small img.cur { width: 15px; height: 15px; }
+.purse.wallet .wv-unit { margin-left: 2px; font: 800 9.5px/1 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: #9aa6b8; text-shadow: none; }
+.wv-ico { display: grid; place-items: center; width: 22px; height: 22px; }
+.wv-ico .ico { width: 19px; height: 19px; stroke-width: 2.2; }
+.wv-ico.dps { color: #ff9a6a; }
+.wv-ico.kills { color: #e9e1cd; }
+.purse.wallet.rate b { color: #fff4d6; }
+.wv-dots { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); display: flex; gap: 3px; }
+.wv-dots u { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+.wv-dots u.on { background: #ffd75a; }
+
+/* While a boss is up on a phone: the boss panel, then the wallet, then the Warband's portraits, each
+   under the last (the portraits used to land on top of the wallet), all dropped by --boss-drop when
+   the battlefield is tall so they sit centred in the sky. */
+@media (orientation: portrait) and (max-width: 600px) {
+  #canvas-container.boss-up { --boss-top: calc(8px + var(--plates-h, 50px) - 14px + var(--boss-drop, 0px)); }
+  #canvas-container.boss-up #foe-plate.boss-bar.world-boss { top: var(--boss-top); }
+  #canvas-container.boss-up #control-bar { top: calc(var(--boss-top) + var(--boss-h, 60px) + 2px); }
+  #canvas-container.boss-up #squad-bar { top: calc(var(--boss-top) + var(--boss-h, 60px) + 2px + 42px + 6px); }
+  #canvas-container.boss-up .hud-modes { top: calc(var(--boss-top) + var(--boss-h, 60px) + 4px); }
+}
