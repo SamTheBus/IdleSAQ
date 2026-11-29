@@ -3184,3 +3184,11 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
   #skill-bar .skill.ready small { display: block; color: color-mix(in srgb, var(--c) 75%, #fff); }
   #skill-bar kbd { display: none; }
 }
+
+/* What you have to spend, at the left of a shop tab's sticky buy bar (gold on the Warband, Stardust on Prestige). */
+.buy-bal { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; margin-right: 2px; padding: 0 10px 0 6px; border-radius: 10px; background: #0a0f16; border: 2px solid var(--outline, #222c3a); font: 400 16px var(--display, var(--font)); letter-spacing: 0.02em; color: #ffe3a3; text-shadow: var(--ink-shadow, none); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.buy-bal .cur { width: 20px; height: 20px; }
+.buy-bar .buy-seg { min-width: 0; }
+@media (max-width: 400px) { .buy-bal { font-size: 14px; padding: 0 8px 0 5px; } .buy-bal .cur { width: 17px; height: 17px; } .buy-bar .buy-seg { font-size: 14px; } }
+.mat.gold-bal { color: #ffe3a3; }
+.mat.gold-bal .cur { width: 15px; height: 15px; }
