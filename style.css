@@ -3207,3 +3207,16 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
 .sheet .tdetail p { font-size: 13.5px; margin: 6px 0; }
 .sheet .tdetail .row { margin-top: 10px; }
 .sheet .tdetail .row .btn { flex: 1; min-height: 42px; }
+
+/* Gold and souls (and stardust) under the hero's health, always showing */
+.plate-purse { display: flex; align-items: center; gap: 12px; margin-top: 4px; padding-left: 2px; white-space: nowrap; }
+.plate-purse span { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.plate-purse img { width: 17px; height: 17px; flex: none; object-fit: contain; }
+.plate-purse .pp-gold img { width: 19px; height: 19px; filter: drop-shadow(0 0 4px rgba(242, 194, 79, 0.45)); }
+.plate-purse b { font: 400 15px/1 var(--display); letter-spacing: 0.03em; color: #fff; text-shadow: 0 2px 0 #000, 0 0 3px #000; font-variant-numeric: tabular-nums; }
+.plate-purse .pp-gold b { color: #ffe08a; font-size: 16px; }
+.plate-purse .pp-souls b { color: #e6d9ff; }
+.plate-purse .pp-dust b { color: #bfe6ff; }
+#game-container[data-panel='full'] .plate-purse { display: none; }
+.hero-plate .plate-purse { grid-column: 1 / -1; grid-row: 3; width: max-content; margin-top: 1px; padding-left: 4px; }
+.hero-plate .plate-wb { grid-row: 4; }
