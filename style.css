@@ -3152,13 +3152,18 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
 .wv-dots u { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
 .wv-dots u.on { background: #ffd75a; }
 
-/* While a boss is up on a phone: the boss panel, then the wallet, then the Warband's portraits, each
-   under the last (the portraits used to land on top of the wallet), all dropped by --boss-drop when
-   the battlefield is tall so they sit centred in the sky. */
+/* While a boss is up on a phone. Usually the boss panel tucks in under the plates and the wallet,
+   then the Warband's portraits, step down under it, each under the last. On a tall battlefield
+   (.boss-low: the panel down) the wallet, portraits, Auto and Hold stay where they always are and the
+   boss panel goes under all of them, centred in the sky (main.js sets --boss-top). */
 @media (orientation: portrait) and (max-width: 600px) {
-  #canvas-container.boss-up { --boss-top: calc(8px + var(--plates-h, 50px) - 14px + var(--boss-drop, 0px)); }
-  #canvas-container.boss-up #foe-plate.boss-bar.world-boss { top: var(--boss-top); }
-  #canvas-container.boss-up #control-bar { top: calc(var(--boss-top) + var(--boss-h, 60px) + 2px); }
-  #canvas-container.boss-up #squad-bar { top: calc(var(--boss-top) + var(--boss-h, 60px) + 2px + 42px + 6px); }
-  #canvas-container.boss-up .hud-modes { top: calc(var(--boss-top) + var(--boss-h, 60px) + 4px); }
+  #canvas-container.boss-up { --boss-tuck: calc(8px + var(--plates-h, 50px) - 14px); }
+  #canvas-container.boss-up #foe-plate.boss-bar.world-boss { top: var(--boss-tuck); }
+  #canvas-container.boss-up #control-bar { top: calc(var(--boss-tuck) + var(--boss-h, 60px) + 2px); }
+  #canvas-container.boss-up #squad-bar { top: calc(var(--boss-tuck) + var(--boss-h, 60px) + 2px + 42px + 6px); }
+  #canvas-container.boss-up .hud-modes { top: calc(var(--boss-tuck) + var(--boss-h, 60px) + 4px); }
+  #canvas-container.boss-up.boss-low #foe-plate.boss-bar.world-boss { top: var(--boss-top); }
+  #canvas-container.boss-up.boss-low #control-bar { top: calc(8px + var(--plates-h, 50px) + 6px); }
+  #canvas-container.boss-up.boss-low #squad-bar { top: calc(8px + var(--plates-h, 50px) + 6px + 46px + 8px); }
+  #canvas-container.boss-up.boss-low .hud-modes { top: calc(8px + var(--plates-h, 50px) + 4px); }
 }
