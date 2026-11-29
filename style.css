@@ -3192,3 +3192,18 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
 @media (max-width: 400px) { .buy-bal { font-size: 14px; padding: 0 8px 0 5px; } .buy-bal .cur { width: 17px; height: 17px; } .buy-bar .buy-seg { font-size: 14px; } }
 .mat.gold-bal { color: #ffe3a3; }
 .mat.gold-bal .cur { width: 15px; height: 15px; }
+
+/* More finds than two rows: the grid becomes a two-row strip that swipes sideways, the next column peeking in. */
+.away-items.swipe { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: calc((100% - 6px * 8) / 8.4); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px 2px 6px; margin: -2px -2px 0; }
+.away-items.swipe::-webkit-scrollbar { display: none; }
+.away-items.swipe .away-item { scroll-snap-align: start; }
+.away-swipe { display: flex; align-items: center; justify-content: flex-end; gap: 3px; margin: -4px 0 6px; font: 700 10.5px var(--font); color: #8792a5; }
+.away-swipe svg { width: 12px; height: 12px; }
+@media (max-width: 480px) { .away-items.swipe { grid-auto-columns: calc((100% - 6px * 4) / 4.4); } }
+
+/* A skill tree node's card in the slide-up sheet: no box inside the box, text a size up. */
+.sheet .tdetail { margin: 0; padding: 2px 2px 4px; border: 0; background: none; }
+.sheet .tdetail .td-head b { font-size: 17px; }
+.sheet .tdetail p { font-size: 13.5px; margin: 6px 0; }
+.sheet .tdetail .row { margin-top: 10px; }
+.sheet .tdetail .row .btn { flex: 1; min-height: 42px; }
