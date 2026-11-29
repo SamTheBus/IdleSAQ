@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-release="6adc5bd77a-7fdf508aa2">
+<html lang="en" data-release="62477fe8c1-210abb265b">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
@@ -13,28 +13,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" />
-    <link rel="stylesheet" href="./style.css?v=7fdf508aa2" />
+    <link rel="stylesheet" href="./style.css?v=210abb265b" />
   </head>
   <body>
     <div id="game-container">
-      <nav id="top-nav">
-        <div class="logo">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#00d2ff" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M16 6l7 3v6c0 5-3 8.5-7 10-4-1.5-7-5-7-10V9z" fill="#0f172a" stroke="#00d2ff" stroke-width="1.6"/><path d="M16 9v13M13 12h6" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <span>IDLE <b>SAQ</b></span>
-        </div>
-        <div class="nav-right">
-          <div class="purse" title="Gold"><span class="coin"></span><b id="hud-coins"></b><small id="hud-sub"></small></div>
-          <button id="toggle-auto" data-act="toggleAuto" title="Cast skills automatically"></button>
-          <button id="btn-menu-hub" data-act="hub" data-arg="" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><i class="dot"></i></button>
-        </div>
-      </nav>
 
       <section id="battle">
       <div id="canvas-container">
         <div id="canvas-top-hud">
-          <div class="plate hero-plate" id="hero-plate"><span class="plate-face" id="hero-face"></span><div class="plate-main"><div class="plate-name"><b id="hero-name"></b><span class="plate-tags" id="hero-tags"></span></div><div class="plate-bar"><i class="chip-bar" id="hud-hp-chip"></i><i id="hud-hp-bar"></i><b id="hud-hp"></b></div><div class="plate-wb" id="hud-wb"></div></div></div>
-          <div class="stage-badge" id="stage-badge"></div>
+          <div class="plate hero-plate" id="hero-plate"><div class="plate-main"><span class="hero-rank" id="hero-rank"></span><div class="plate-name"><b id="hero-name"></b><span class="plate-tags" id="hero-tags"></span></div><div class="plate-bar"><i class="chip-bar" id="hud-hp-chip"></i><i id="hud-hp-bar"></i><b id="hud-hp"></b></div><div class="plate-wb" id="hud-wb"></div></div></div>
+          <div class="stage-wheel" id="stage-wheel"></div>
+          <div class="hud-side"><button id="btn-menu-hub" class="round-btn" data-act="hub" data-arg="" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><i class="dot"></i></button></div>
         </div>
+        <div class="hud-modes" id="hud-modes"></div>
         <div class="plate foe-plate boss-bar gone" id="foe-plate"></div>
         <canvas id="scene" aria-label="Battle. Tap to strike, hold to fight faster."></canvas>
         <div id="tap-hint" hidden><i></i>Tap to strike · Hold to fight faster</div>
@@ -67,6 +58,6 @@
     <div id="overlay"></div>
     <div id="toast" role="status"></div>
     <div id="guide" hidden><i class="gd-shade"></i><i class="gd-shade"></i><i class="gd-shade"></i><i class="gd-shade"></i><i class="gd-ring"></i><div class="gd-bubble" role="status"><p></p><button class="gd-skip" data-act="guideSkip">Skip tutorial</button></div></div>
-    <script type="module" src="./game.js?v=6adc5bd77a"></script>
+    <script type="module" src="./game.js?v=62477fe8c1"></script>
   </body>
 </html>
