@@ -383,7 +383,7 @@ b { font-weight: 700; }
 .fl-row > span { font: bold 11px Consolas, monospace; color: var(--cyan); }
 .fl-row.active { border-color: var(--purple); background: rgba(168, 85, 247, 0.1); }
 
-/* ---------- Prestige / sealed ---------- */
+/* ---------- Ascend / sealed ---------- */
 .seal { text-align: center; padding: 28px 18px; background: linear-gradient(180deg, #1c1626, #141018); border: 1px solid #3b2d52; border-radius: 10px; }
 .seal-ico { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #241b33; border: 1px solid #6b4fa0; color: #c4b5fd; font-size: 24px; box-shadow: 0 0 16px rgba(168, 85, 247, 0.4); }
 .seal h3 { margin: 12px 0 6px; letter-spacing: 2px; color: #e9d5ff; }
@@ -1243,8 +1243,8 @@ img.cur.big { width: 34px; height: 34px; margin: 0 0 2px; filter: drop-shadow(0 
 .ftile.locked .ico { width: 16px; height: 16px; }
 .ftile.can::after { content: ''; position: absolute; top: 0; right: 0; width: 16px; height: 16px; border-top-right-radius: inherit; background: linear-gradient(225deg, #ffe7a6 0 30%, transparent 31%); filter: drop-shadow(0 0 4px rgba(255, 210, 110, 0.9)); animation: glint 2.4s ease-in-out infinite; }
 
-/* ---------- Prestige: the altar and the constellation cards ---------- */
-#panel:has(.prestige-head), #panel:has(.altar.sealed) { padding: 10px; }
+/* ---------- Ascend: the altar and the constellation cards ---------- */
+#panel:has(.ascend-head), #panel:has(.altar.sealed) { padding: 10px; }
 .star-chip { color: #e9d5ff; border-color: #4c2a7a; display: inline-flex; align-items: center; }
 .star-chip img.cur { width: 14px; height: 14px; }
 
@@ -3185,7 +3185,7 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
   #skill-bar kbd { display: none; }
 }
 
-/* What you have to spend, at the left of a shop tab's sticky buy bar (gold on the Warband, Stardust on Prestige). */
+/* What you have to spend, at the left of a shop tab's sticky buy bar (gold on the Warband, Stardust on Ascend). */
 .buy-bal { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; margin-right: 2px; padding: 0 10px 0 6px; border-radius: 10px; background: #0a0f16; border: 2px solid var(--outline, #222c3a); font: 400 16px var(--display, var(--font)); letter-spacing: 0.02em; color: #ffe3a3; text-shadow: var(--ink-shadow, none); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 .buy-bal .cur { width: 20px; height: 20px; }
 .buy-bar .buy-seg { min-width: 0; }
