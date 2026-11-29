@@ -3167,3 +3167,17 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
   #canvas-container.boss-up.boss-low #squad-bar { top: calc(8px + var(--plates-h, 50px) + 6px + 46px + 8px); }
   #canvas-container.boss-up.boss-low .hud-modes { top: calc(8px + var(--plates-h, 50px) + 4px); }
 }
+
+/* The field flag on a Warband row and card: lit when the player picked the recruit, outlined when it
+   holds an open spot on its level, dim when it is not on the field. */
+.wb-row { position: relative; }
+.wb-pin { flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; margin-right: -2px; border-radius: 10px; background: #0d131c; border: 1px solid #2a3546; color: #4c5869; }
+.wb-pin svg { width: 18px; height: 18px; }
+.wb-pin.auto { color: #f0c45a; background: rgba(224, 165, 44, 0.08); border: 1.5px dashed rgba(240, 196, 90, 0.7); }
+.wb-pin.picked { color: #1a1406; background: linear-gradient(180deg, #ffd66b, #e0a52c); border-color: #ffe39a; box-shadow: 0 0 10px rgba(255, 200, 80, 0.45); }
+.wb-pin:active { transform: scale(0.92); }
+.chip.field { display: inline-flex; align-items: center; gap: 4px; }
+.chip.field svg { width: 13px; height: 13px; }
+.wb-field-btn { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; }
+.wb-field-btn svg { width: 16px; height: 16px; }
+.wb-field-btn.on { color: #1a1406; background: linear-gradient(180deg, #ffd66b, #e0a52c); border-color: #ffe39a; }
