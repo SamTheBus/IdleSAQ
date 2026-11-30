@@ -948,7 +948,6 @@ body, #panel-scroll { background: radial-gradient(120% 60% at 50% 0%, #141c28, v
 .ptag.burn { color: #ff9a5a; }
 .ptag.slow { color: #e8c874; }
 .ptag.root { color: #9fd38a; }
-.ptag.focus { color: #ffd75a; }
 .foe-plate { align-items: stretch; }
 .foe-name { display: flex; justify-content: flex-end; align-items: center; gap: 6px; min-width: 0; }
 .foe-name b { font: 700 13px/1.1 var(--serif); color: #fbf1da; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0, 0, 0, 0.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1216,7 +1215,6 @@ img.cur.big { width: 34px; height: 34px; margin: 0 0 2px; filter: drop-shadow(0 
 .foe-plate .plate-bar > i:not(.chip-bar) { background: linear-gradient(180deg, #ff7b6b, #c8321f 55%, #861a10); }
 .foe-timer { margin: 1px 0 0 auto; width: 70%; height: 4px; }
 .plate-tags .ptag { padding: 2px 5px; font-size: 8.5px; }
-.ptag.focus { color: #2a1d08; background: linear-gradient(180deg, #f0cd7c, #c79a45); }
 
 /* Tap hint: shown until the first tap */
 #tap-hint { position: absolute; z-index: 2; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; white-space: nowrap; pointer-events: none; font: 700 11.5px var(--font); color: var(--parch); background: rgba(5, 8, 12, 0.78); border: 1px solid var(--frame-dim); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); animation: tap-hint 1.6s ease-in-out infinite; }
@@ -2658,7 +2656,6 @@ button[data-act] { -webkit-user-select: none; user-select: none; -webkit-touch-c
 /* a tag that doesn't fit wraps onto a hidden second line: it drops out whole instead of being cut */
 .hero-plate .plate-tags { flex-wrap: wrap; height: 16px; align-content: flex-start; }
 .hero-plate .plate-tags.tight .ptag { width: 9px; height: 9px; padding: 0; border-radius: 50%; font-size: 0; background: currentColor; box-shadow: 0 0 0 1.5px var(--outline), 0 0 6px currentColor; align-self: center; }
-.hero-plate .plate-tags.tight .ptag.focus { background: #f0cd7c; color: #f0cd7c; }
 
 /* The hero plate without a portrait (the hero is right there on the field): the name over a long
    health bar, a heart badge capping its left end. */
