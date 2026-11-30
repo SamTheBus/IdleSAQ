@@ -3442,3 +3442,97 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
 .bcard .bstat { display: block; font-style: normal; font-size: 10.5px; font-weight: 700; color: #e2e8f0; line-height: 1.2; margin-bottom: 3px; }
 .bcard.unseen .bstat { color: var(--muted); font-weight: 600; }
 .pc-stat { width: 100%; font: 700 8.5px/1.15 var(--font); color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* the stage wheel rolls: a new stage slides every number one slot along and pops the middle one in;
+   the ring round it fills as the stage's monsters fall (registered so it can ease). Each roll class has
+   twin keyframes (0 and 1, by stage parity) so back-to-back stages each start the roll afresh. */
+@property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
+.sw-now { transition: --p 0.35s ease-out; }
+.sw-row.fwd0 > * { animation: sw-from-r0 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+.sw-row.fwd0 > .sw-now { animation: sw-pop-r0 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+.sw-row.fwd0 > .sw-now.fight { animation: sw-pop-r0 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both, sw-pulse 1.1s ease-in-out infinite; }
+.sw-row.fwd0 > .sw-now b { animation: sw-flash0 0.6s ease-out both; }
+.sw-row.fwd1 > * { animation: sw-from-r1 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+.sw-row.fwd1 > .sw-now { animation: sw-pop-r1 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+.sw-row.fwd1 > .sw-now.fight { animation: sw-pop-r1 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both, sw-pulse 1.1s ease-in-out infinite; }
+.sw-row.fwd1 > .sw-now b { animation: sw-flash1 0.6s ease-out both; }
+.sw-row.back0 > * { animation: sw-from-l0 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+.sw-row.back0 > .sw-now { animation: sw-pop-l0 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+.sw-row.back0 > .sw-now.fight { animation: sw-pop-l0 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both, sw-pulse 1.1s ease-in-out infinite; }
+.sw-row.back0 > .sw-now b { animation: sw-flash0 0.6s ease-out both; }
+.sw-row.back1 > * { animation: sw-from-l1 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+.sw-row.back1 > .sw-now { animation: sw-pop-l1 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+.sw-row.back1 > .sw-now.fight { animation: sw-pop-l1 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both, sw-pulse 1.1s ease-in-out infinite; }
+.sw-row.back1 > .sw-now b { animation: sw-flash1 0.6s ease-out both; }
+@keyframes sw-from-r0 { from { transform: translateX(38px); opacity: 0.2; } }
+@keyframes sw-from-l0 { from { transform: translateX(-38px); opacity: 0.2; } }
+@keyframes sw-pop-r0 { 0% { transform: translateX(38px) scale(0.6); } 65% { transform: scale(1.14); } 100% { transform: none; } }
+@keyframes sw-pop-l0 { 0% { transform: translateX(-38px) scale(0.6); } 65% { transform: scale(1.14); } 100% { transform: none; } }
+@keyframes sw-flash0 { 0%, 30% { color: #fde68a; text-shadow: 0 2px 0 #000, 0 0 12px rgba(253, 230, 138, 0.9); } }
+@keyframes sw-from-r1 { from { transform: translateX(38px); opacity: 0.2; } }
+@keyframes sw-from-l1 { from { transform: translateX(-38px); opacity: 0.2; } }
+@keyframes sw-pop-r1 { 0% { transform: translateX(38px) scale(0.6); } 65% { transform: scale(1.14); } 100% { transform: none; } }
+@keyframes sw-pop-l1 { 0% { transform: translateX(-38px) scale(0.6); } 65% { transform: scale(1.14); } 100% { transform: none; } }
+@keyframes sw-flash1 { 0%, 30% { color: #fde68a; text-shadow: 0 2px 0 #000, 0 0 12px rgba(253, 230, 138, 0.9); } }
+@media (prefers-reduced-motion: reduce) { .sw-row > *, .sw-row .sw-now b { animation: none !important; } .sw-now { transition: none; } }
+
+/* album cards are buttons: tap for the details */
+button.bcard { font: inherit; color: inherit; cursor: pointer; width: 100%; }
+button.bcard:active { transform: scale(0.97); }
+button.bcard:focus-visible { outline: 2px solid var(--tc); outline-offset: 2px; }
+/* the card detail, over the album */
+.cpk-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(3, 5, 9, 0.72); }
+.cpk { position: fixed; z-index: 61; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(340px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 16px 14px; text-align: center; border-radius: 14px;
+  background: radial-gradient(120% 50% at 50% 0%, color-mix(in srgb, var(--tc) 22%, transparent), transparent 70%), linear-gradient(180deg, #1c2433, #0e131c);
+  box-shadow: inset 0 0 0 2.5px var(--tc), 0 0 22px color-mix(in srgb, var(--tc) 35%, transparent), 0 16px 40px rgba(0, 0, 0, 0.7); animation: cp-fade 0.2s ease-out; }
+.cpk.unseen { --tc: #475569; }
+.cpk-x { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.08); color: #cbd5e1; cursor: pointer; }
+.cpk-x .ico { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.5; fill: none; }
+.cpk-art { width: 112px; height: 112px; display: grid; place-items: center; border-radius: 12px; background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--tc) 30%, transparent), transparent 70%); }
+.cpk-art img { max-width: 100%; max-height: 100%; image-rendering: pixelated; }
+.cpk-art .noimg { font: 400 48px/1 var(--display); color: #475569; }
+.cpk h3 { margin: 0; font: 400 22px/1.1 var(--display); color: #fff; text-shadow: 0 2px 0 #000; }
+.cpk-tier { font: 800 12px/1 var(--font); color: var(--tc); letter-spacing: 0.05em; text-transform: uppercase; }
+.cpk .cstars svg { width: 16px; height: 16px; }
+.cpk-stat { width: 100%; margin: 4px 0; padding: 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.3); box-shadow: inset 0 0 0 1px #2b3647; display: flex; flex-direction: column; gap: 3px; }
+.cpk-stat small { color: var(--muted); font-size: 11px; }
+.cpk-stat > b { font-size: 16px; color: #fde68a; }
+.cpk-stat span { font-size: 12px; color: #cbd5e1; }
+.cpk-row { width: 100%; display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; }
+.cpk-row small { color: var(--muted); font-size: 12px; }
+.cpk .meter { width: 100%; }
+.cpk-note { margin: 6px 0 0; font-size: 11.5px; line-height: 1.45; color: #94a3b8; text-align: left; }
+.cpk-note b { color: #cbd5e1; }
+
+/* iOS draws its own soft blur under the status bar in a home-screen app, reaching a little past it:
+   keep the battle HUD clear of it */
+@media (display-mode: standalone) {
+  #game-container { padding-top: calc(env(safe-area-inset-top, 0px) + 12px); }
+}
+
+/* Pack cards, uncluttered: bigger cards (three over two on a phone), the art keeps the top of the
+   card, the tag sits top left over the art and the copies chip top right */
+.pk-stage { width: min(600px, 100vw); }
+.pk-cards { gap: 10px; max-width: 100%; }
+.pc { --w: clamp(96px, 28vw, 112px); }
+.pc-face { gap: 2px; padding: 0 5px 6px; }
+.pc-art { flex: 0 0 46%; width: calc(100% + 10px); margin: 0 -5px 2px; border-radius: 8px 8px 0 0; padding-top: 6px; overflow: hidden; }
+.pc-art img { max-width: 80%; max-height: 92%; }
+.pc-name { font-size: 11px; }
+.pc-stat { font-size: 9px; }
+.pc-copies { position: absolute; top: 5px; right: 5px; z-index: 2; padding: 1px 5px; border-radius: 6px; background: rgba(5, 8, 12, 0.75); font-size: 10.5px; line-height: 1.3; }
+.pc-copies i { position: absolute; top: 100%; right: 0; margin-top: 3px; white-space: nowrap; }
+.pc-tag { left: 5px; top: 5px; transform: rotate(-6deg); }
+.pc.flipped .pc-tag { animation-name: pk-tag2; }
+@keyframes pk-tag2 { from { transform: scale(0) rotate(-30deg); } }
+.pk-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.pc.mini { aspect-ratio: 5 / 7.6; }
+
+/* the ascend high-water mark: best ascension, where the Gate opens, skill points */
+.altar-hwm { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; margin: 8px 0 2px; }
+.altar-hwm > div { display: flex; flex-direction: column; gap: 2px; align-items: center; padding: 7px 4px; border-radius: 9px; background: rgba(0, 0, 0, 0.28); box-shadow: inset 0 0 0 1px rgba(201, 163, 90, 0.25); text-align: center; }
+.altar-hwm small { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.altar-hwm b { font-size: 13px; color: #fde68a; }
+.altar-hwm .altar-meter { width: 90%; margin: 3px 0 0; }
+.altar-sp { margin: 2px 0 6px; font-size: 11.5px; }
