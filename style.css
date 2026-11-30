@@ -3317,3 +3317,25 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
   #skill-bar .skill.locked small, #skill-bar .skill.ready small { display: none; }
   #skill-bar .sk-ico, #skill-bar .skill .sk-ico { width: 34px; height: 34px; }
 }
+
+/* An item the hero keeps: its icon in a ring of its rarity's colour, its name under it, on its way to the
+   Sack or Hero tab (main.js itemFly). Rare and better get a slow light behind them. */
+.loot-item { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 3px; will-change: transform, opacity; }
+.loot-item .li-ring { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--r) 45%, #141b26), #0b1017 75%); border: 2px solid #06090d; box-shadow: inset 0 0 0 2px var(--r), 0 0 14px color-mix(in srgb, var(--r) 70%, transparent), 0 3px 0 rgba(0, 0, 0, 0.5); }
+.loot-item .li-ring img { width: 36px; height: 36px; object-fit: contain; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.6)); }
+.loot-item.grand .li-ring::before { content: ''; position: absolute; inset: -26px; z-index: -1; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 8%, color-mix(in srgb, var(--r) 55%, transparent) 12%, transparent 16% 33%, color-mix(in srgb, var(--r) 55%, transparent) 37%, transparent 41% 58%, color-mix(in srgb, var(--r) 55%, transparent) 62%, transparent 66% 83%, color-mix(in srgb, var(--r) 55%, transparent) 87%, transparent 91%); -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); mask: radial-gradient(circle, #000 30%, transparent 70%); animation: li-spin 3s linear infinite; }
+@keyframes li-spin { to { transform: rotate(360deg); } }
+.loot-item b { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 9px 3px; border-radius: 9px; font-family: var(--display); font-weight: 400; font-size: 13px; letter-spacing: 0.02em; color: var(--r); background: rgba(9, 13, 20, 0.92); border: 1.5px solid #06090d; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--r) 45%, transparent), 0 2px 0 rgba(0, 0, 0, 0.45); text-shadow: 0 1px 0 #000; }
+.loot-item b i { font-style: normal; color: #9fe6a0; margin-right: 5px; font-size: 11px; }
+
+/* A bonus kind the recruit's current form brought (one its first form never had). */
+.wb-bonuses li .wb-bl-new { margin-left: 6px; padding: 0 6px; border-radius: 6px; font-style: normal; font-size: 9px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 1px; color: #1b1408; background: linear-gradient(180deg, #ffe08a, #f2b232); }
+
+/* Reforge: a bonus line is a button; tap one to keep it through the reroll. */
+.fc-list.lines li.keepable { padding: 0; }
+.fc-list.lines li.keepable button { display: flex; align-items: center; gap: 7px; width: 100%; padding: 7px 6px; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-radius: 8px; cursor: pointer; }
+.fc-list.lines li.keepable button > span { flex: 1; }
+.fc-list.lines li.keepable em { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 2px 7px; border-radius: 7px; font-style: normal; font-size: 10px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; color: #8d97a8; border: 1px solid #2a3442; }
+.fc-list.lines li.keepable em .ico { width: 11px; height: 11px; }
+.fc-list.lines li.kept button { background: rgba(242, 200, 91, 0.1); box-shadow: inset 0 0 0 1px rgba(242, 200, 91, 0.45); }
+.fc-list.lines li.kept em { color: #1b1408; background: linear-gradient(180deg, #ffe08a, #f2b232); border-color: #06090d; }
