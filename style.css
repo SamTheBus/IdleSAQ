@@ -720,7 +720,8 @@ button, .tab, .seg, .subtab, .tile, .tnode { touch-action: manipulation; }
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   gap: 0;
-  padding: 0 0 env(safe-area-inset-bottom, 0px);
+  /* the home indicator only needs a sliver: the tabs reach down past most of the safe area */
+  padding: 0 0 max(4px, calc(env(safe-area-inset-bottom, 0px) - 22px));
   background: linear-gradient(180deg, #121821, #0b0e14);
   border-top: 1px solid #222a35;
 }
