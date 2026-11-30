@@ -815,7 +815,12 @@ button, .tab, .seg, .subtab, .tile, .tnode { touch-action: manipulation; }
 #battle #log-panel { margin: 6px 8px 8px; max-height: 120px; }
 @media (orientation: landscape) and (min-width: 560px) {
   #battle { display: flex; flex-direction: column; }
-  #battle #log-panel, #battle #log-panel[hidden] { display: block; flex: 1 1 0; min-height: 60px; max-height: none; }
+  /* the field grows with the column (up to about 3:4 of its width), its skills and rate pill stay
+     under it, and the log takes what is left */
+  #battle { container-type: inline-size; }
+  #canvas-container { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; }
+  #scene { flex: 1 1 auto; width: 100%; height: 72cqw; min-height: 220px; aspect-ratio: auto; }
+  #battle #log-panel, #battle #log-panel[hidden] { display: block; flex: 1 1 0; min-height: 70px; max-height: none; }
   .foot-btn[data-act=toggleLogs] { display: none; }
 }
 #feed:empty::before { content: "Battle log: bosses, elites and good drops show up here."; color: #555; font-size: 11px; }
@@ -1120,6 +1125,9 @@ body, #panel-scroll { background: radial-gradient(120% 60% at 50% 0%, #141c28, v
 .wb-syn { display: flex; gap: 8px; align-items: baseline; margin-top: 8px; padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, var(--c) 12%, transparent); border-left: 3px solid var(--c); font: 600 11.5px var(--font); color: #cfd6e2; }
 .wb-syn b { flex: none; color: var(--c); }
 .wb-fieldline.on b { color: #f5dc9c; }
+.wb-bonuses li.kept .wb-bl-lv { background: #c9a35a; color: #0a0f16; }
+.wb-offer.done { justify-content: center; text-align: center; }
+.wb-form small { display: block; }
 .sq-syn { pointer-events: auto; white-space: nowrap; padding: 4px 8px; border-radius: 9px; font: 800 10.5px var(--font); color: #cfe8ff; background: rgba(8, 12, 18, 0.78); border: 1px solid rgba(115, 190, 220, 0.5); }
 .wb-bonuses { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 3px; }
 .wb-bonuses li { display: flex; gap: 8px; align-items: baseline; font: 600 12px var(--font); color: #6b7280; }
@@ -1536,7 +1544,7 @@ img.cur.altar-star { width: 58px; height: 58px; margin: 0; filter: drop-shadow(0
 #panel-handle { display: none; }
 @media (orientation: portrait) and (max-width: 600px) {
   #game-container { grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: 'battle' 'handle' 'scroll' 'tabs'; }
-  #battle { position: relative; display: flex; flex-direction: column; overflow: hidden; height: clamp(300px, calc(var(--app-h) * 0.42), 350px); transition: height 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  #battle { position: relative; display: flex; flex-direction: column; overflow: hidden; height: clamp(320px, calc(var(--app-h) * 0.52), 470px); transition: height 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
   #game-container[data-panel='closed'] #battle { height: calc(var(--app-h) - var(--chrome-h, 120px)); }
   #game-container[data-panel='full'] #battle { height: 118px; }
   #canvas-container { flex: 1 1 0; min-height: 0; border-bottom: 0; }
@@ -3280,3 +3288,31 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
 .sw-count b { color: #fff; }
 .sw-count b.boss { color: #ff8a7a; letter-spacing: 0.08em; text-transform: uppercase; }
 .sw-count .ico { width: 11px; height: 11px; color: #cdb98a; }
+
+/* ---------- Recruit forms: one look per form, the same for every recruit (ui/forms.js) ---------- */
+.wb-art[data-form]:not([data-form='0']) { border: 2px solid var(--fc); background: radial-gradient(70% 55% at 50% 80%, color-mix(in srgb, var(--fc) 30%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--fc) 14%, #1c2533), #0d131c); }
+.wb-art[data-glow] { box-shadow: 0 0 10px color-mix(in srgb, var(--fc) 55%, transparent), inset 0 0 12px color-mix(in srgb, var(--fc) 30%, transparent); }
+.wb-art[data-form]:not([data-form='0']) .wb-lv { border-color: var(--fc); color: var(--fc); }
+.fmark { position: absolute; top: 2px; left: 3px; display: grid; place-items: center; width: 16px; font-style: normal; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6)); }
+.fmark svg { display: block; width: 16px; height: auto; }
+.fmark.rank { width: 20px; height: 20px; }
+.fmark.rank svg { position: absolute; inset: 0; width: 20px; height: 20px; }
+.fmark.rank b { position: relative; font: 800 9px/1 var(--font); color: #0a0f16; }
+.wb-art.big .fmark { top: 4px; left: 5px; transform: scale(1.2); transform-origin: top left; }
+.wb-row[data-form]:not([data-form='0'])::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--rowfc, transparent); }
+.sq[data-form]:not([data-form='0']) { border-color: var(--fc); }
+.sq[data-glow] { box-shadow: inset 0 0 0 1.5px var(--fc), 0 0 10px color-mix(in srgb, var(--fc) 60%, transparent), 0 3px 0 rgba(0, 0, 0, 0.5); }
+.sq[data-form]:not([data-form='0']) b { background: var(--fc); }
+.sq .fmark { top: -6px; left: -6px; transform: scale(0.85); transform-origin: top left; }
+
+/* Phones: the skill tray is one slim row of six buttons (icon, with its cooldown on it), as in TT2,
+   so the battlefield keeps the room. The name is in each button's title and the skill tree. */
+@media (orientation: portrait) and (max-width: 600px) {
+  #skill-bar { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; padding: 5px 8px 6px; }
+  #skill-bar .skill, #skill-bar .skill:nth-child(3) { position: relative; height: 44px; justify-content: center; padding: 0; gap: 0; border-radius: 14px; }
+  #skill-bar .sk-text { position: absolute; inset: auto 0 2px 0; align-items: center; pointer-events: none; }
+  #skill-bar .sk-text b { display: none; }
+  #skill-bar .sk-text small, #skill-bar .skill.locked small { font: 800 9.5px/1 var(--font); color: #fff; text-shadow: 0 1px 2px #000, 0 0 4px #000; text-align: center; }
+  #skill-bar .skill.locked small, #skill-bar .skill.ready small { display: none; }
+  #skill-bar .sk-ico, #skill-bar .skill .sk-ico { width: 34px; height: 34px; }
+}
