@@ -3667,3 +3667,12 @@ button.lb-row:active { transform: scale(0.99); }
 .lb-row.t3 .lb-head { box-shadow: inset 0 0 0 1.5px #f59e0b; }
 .lb-row { padding-top: 6px; padding-bottom: 6px; }
 .lb-rank { flex-basis: 44px; }
+
+/* headshot frame on top of the picture */
+.lb-head { position: relative; box-shadow: none; --hb: #33435a; }
+.lb-head::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px var(--hb); pointer-events: none; }
+.lb-row.me .lb-head { box-shadow: none; --hb: #38bdf8; }
+.lb-row.t1 .lb-head { box-shadow: none; --hb: #facc15; }
+.lb-row.t2 .lb-head { box-shadow: none; --hb: #e2e8f0; }
+.lb-row.t3 .lb-head { box-shadow: none; --hb: #f59e0b; }
+.pf-hero { width: 112px; height: 120px; object-fit: contain; }
