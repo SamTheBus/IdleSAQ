@@ -3914,3 +3914,14 @@ button.lb-row:active { transform: scale(0.99); }
   .up-burst .ub-bit, .up-burst .ub-ring, .salvage-burst .sb-shard, .salvage-burst .sb-item { display: none; }
   .ub-label, .sb-chip, .ub-flash { animation-duration: 1.2s; }
 }
+
+/* ---------- The squad's portraits: a column down the left edge of the field, under the hero's plate,
+   so the boss bar keeps its place in the middle (synergy chips follow under the portraits) ---------- */
+#squad-bar, #canvas-container.boss-up #squad-bar { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; right: auto; top: calc(8px + var(--plates-h, 50px) + 6px); }
+#squad-bar .sq-syn { max-width: 96px; white-space: normal; line-height: 1.15; }
+@media (orientation: portrait) and (max-width: 600px) {
+  /* under the wallet strip */
+  #squad-bar, #canvas-container.boss-up #squad-bar { top: calc(8px + var(--plates-h, 50px) + 6px + 46px + 8px); gap: 7px; }
+  #squad-bar .sq { width: 30px; height: 30px; border-radius: 8px; }
+  #squad-bar .sq-syn { padding: 3px 6px; font-size: 9.5px; }
+}
