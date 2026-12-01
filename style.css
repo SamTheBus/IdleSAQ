@@ -3590,3 +3590,28 @@ button.bcard:focus-visible { outline: 2px solid var(--tc); outline-offset: 2px; 
 .cloud-box.trouble > div { box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.4); }
 .cloud-box.trouble b { color: #fecaca; }
 .cloud-why { color: #fca5a5; }
+
+/* the leaderboards */
+.lb-tabs { margin-bottom: 8px; }
+.lb-join { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; margin-bottom: 10px; border-radius: 12px; background: linear-gradient(180deg, rgba(56, 189, 248, 0.14), rgba(56, 189, 248, 0.05)); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.4); }
+.lb-join p { margin: 0; font-size: 12.5px; color: #cbd5e1; }
+.lb-you { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lb-you .btn { padding: 4px 10px; font-size: 12px; }
+.lb-note { text-align: center; color: var(--muted); padding: 18px 0; margin: 0; }
+.lb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.lb-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 11px; background: linear-gradient(180deg, #182130, #111823); box-shadow: inset 0 0 0 1px #263244; }
+.lb-row.me { background: linear-gradient(180deg, #16344a, #10202e); box-shadow: inset 0 0 0 2px #38bdf8, 0 0 12px rgba(56, 189, 248, 0.25); }
+.lb-rank { flex: 0 0 52px; display: flex; align-items: center; gap: 4px; color: #94a3b8; }
+.lb-rank b { font: 400 17px/1 var(--display); }
+.lb-rank .ico { width: 16px; height: 16px; }
+.lb-row.t1 .lb-rank { color: #facc15; }
+.lb-row.t2 .lb-rank { color: #e2e8f0; }
+.lb-row.t3 .lb-rank { color: #f59e0b; }
+.lb-row.top { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 0%, #3b4a60); }
+.lb-name { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; font-weight: 800; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-name em { font-style: normal; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 6px; border-radius: 6px; background: #38bdf8; color: #06202e; }
+.lb-stage { display: flex; flex-direction: column; align-items: flex-end; font: 400 18px/1 var(--display); color: #fde68a; }
+.lb-stage small { font: 700 9px/1 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.lb-gap { text-align: center; color: var(--muted); line-height: 1; }
+.lb-foot { margin-top: 10px; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lb-foot small { flex: 1; min-width: 160px; font-size: 11px; }
