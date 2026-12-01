@@ -3806,3 +3806,111 @@ button.lb-row:active { transform: scale(0.99); }
 .bk-sheet .cpk-row b { color: #2e1a09; }
 .bk-sheet .cpk-note { color: #5a4228; font-family: var(--serif); font-size: 12.5px; }
 .bk-sheet .cpk-note b { color: #3a2816; }
+
+/* Skill buttons keep one size: they never shrink to fit (the 4th, which starts the right-hand group,
+   used to get squeezed); narrow phones take a slightly smaller button so all six fit with their gaps. */
+#skill-bar .skill { flex-shrink: 0; }
+@media (max-width: 420px) {
+  #skill-bar .skill, #skill-bar .sk-ico { width: 50px; height: 50px; }
+  #skill-bar { gap: 8px; }
+}
+@media (max-width: 350px) {
+  #skill-bar .skill, #skill-bar .sk-ico { width: 44px; height: 44px; }
+  #skill-bar { gap: 6px; }
+}
+
+/* ---------- Cine: the ascension and relic moments (ui/cine.js) ---------- */
+.cine { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; overflow: hidden; cursor: pointer; animation: cine-in 0.35s ease-out both; }
+.cine.out { animation: cine-out 0.38s ease-in both; }
+.cine > * { pointer-events: none; }
+.cine-card { position: relative; z-index: 3; display: grid; justify-items: center; gap: 8px; padding: 0 20px; max-width: 420px; text-align: center; }
+.cine-kicker { font: 800 12px var(--font); letter-spacing: 0.18em; text-transform: uppercase; color: #ffe6a8; text-shadow: 0 2px 6px #000; }
+.cine-title { font: 400 44px/1 var(--display); color: #fff; letter-spacing: 0.02em; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55), 0 0 24px var(--glow, #ffd36a); }
+.cine-sub { font: 600 13px/1.4 var(--font); color: #d7deea; text-shadow: 0 1px 4px #000; }
+.cine-skip { position: absolute; z-index: 3; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); font: 700 11px var(--font); color: rgba(255, 255, 255, 0.55); letter-spacing: 0.06em; opacity: 0; animation: cine-fade 0.4s 1.4s ease-out forwards; }
+@keyframes cine-in { from { opacity: 0; } }
+@keyframes cine-out { to { opacity: 0; } }
+@keyframes cine-fade { to { opacity: 1; } }
+
+/* Ascend: night sky, a pillar of gold light, rings, rising motes, then the card */
+.cine-ascend { --glow: #ffcf5a; background: radial-gradient(ellipse at 50% 100%, rgba(255, 196, 84, 0.35), transparent 60%), linear-gradient(180deg, #05060c 0%, #0f1530 55%, #2a1c3c 100%); }
+.ca-sky { position: absolute; inset: 0; background: radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent), radial-gradient(1px 1px at 28% 42%, #fff 50%, transparent), radial-gradient(1.5px 1.5px at 64% 12%, #fff 50%, transparent), radial-gradient(1px 1px at 82% 34%, #fff 50%, transparent), radial-gradient(1px 1px at 46% 26%, #fff 50%, transparent), radial-gradient(1.5px 1.5px at 90% 70%, #fff 50%, transparent), radial-gradient(1px 1px at 8% 66%, #fff 50%, transparent); opacity: 0.7; animation: ca-twinkle 2.4s ease-in-out infinite alternate; }
+.ca-pillar { position: absolute; left: 50%; bottom: 0; width: 120px; height: 100%; transform: translateX(-50%) scaleX(0.1); transform-origin: 50% 100%; background: linear-gradient(0deg, rgba(255, 240, 200, 0.95), rgba(255, 207, 90, 0.55) 40%, rgba(255, 207, 90, 0) 100%); filter: blur(6px); animation: ca-pillar 4.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ca-ring { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 3px solid rgba(255, 220, 140, 0.9); box-shadow: 0 0 24px rgba(255, 207, 90, 0.8); opacity: 0; animation: ca-ring 1.6s 0.5s ease-out both; }
+.ca-ring.r2 { animation-delay: 0.85s; }
+.ca-sparks { position: absolute; inset: 0; }
+.ca-spark { position: absolute; left: var(--x); bottom: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: #ffe7a6; box-shadow: 0 0 8px #ffcf5a; opacity: 0; animation: ca-rise 2.6s var(--d) ease-out both; }
+.ca-card { opacity: 0; animation: ca-card 0.7s 1.05s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.ca-road { display: inline-flex; align-items: center; gap: 8px; font: 800 14px var(--font); color: #fff; }
+.ca-road svg { width: 18px; height: 18px; fill: none; stroke: #ffcf5a; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ca-road span { padding: 3px 10px; border-radius: 999px; background: rgba(11, 16, 23, 0.8); border: 2px solid var(--outline, #000); }
+.ca-gain { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 8px 16px; border-radius: 14px; font: 400 24px var(--display); color: #fff; background: linear-gradient(180deg, rgba(120, 80, 200, 0.85), rgba(60, 30, 110, 0.85)); border: 2px solid var(--outline, #000); box-shadow: 0 0 22px rgba(167, 139, 250, 0.6), 0 4px 0 rgba(0, 0, 0, 0.5); animation: ca-pop 0.5s 1.6s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.ca-gain img { width: 26px; height: 26px; }
+@keyframes ca-twinkle { to { opacity: 0.35; } }
+@keyframes ca-pillar { 0% { transform: translateX(-50%) scaleX(0.05) scaleY(0); opacity: 0; } 18% { transform: translateX(-50%) scaleX(0.25) scaleY(1); opacity: 1; } 40% { transform: translateX(-50%) scaleX(1.6) scaleY(1); opacity: 0.95; } 100% { transform: translateX(-50%) scaleX(2.4) scaleY(1); opacity: 0.25; } }
+@keyframes ca-ring { 0% { opacity: 0.95; transform: scale(0.3); } 100% { opacity: 0; transform: scale(14); } }
+@keyframes ca-rise { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -95vh); } }
+@keyframes ca-card { from { opacity: 0; transform: translateY(26px) scale(0.85); } to { opacity: 1; transform: none; } }
+@keyframes ca-pop { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: none; } }
+
+/* Relic: a dark purple room, turning rays, a glow, the relic rising into the light */
+.cine-relic { --glow: #c084fc; background: radial-gradient(circle at 50% 45%, rgba(88, 40, 150, 0.85), rgba(8, 5, 18, 0.96) 65%); }
+.cr-rays { position: absolute; left: 50%; top: 42%; width: 0; height: 0; animation: cr-spin 9s linear infinite; }
+.cr-rays i { position: absolute; left: -14px; bottom: 0; width: 28px; height: 70vmax; transform-origin: 50% 100%; transform: rotate(var(--r)); background: linear-gradient(0deg, rgba(230, 200, 255, 0.3), rgba(192, 132, 252, 0)); clip-path: polygon(40% 100%, 60% 100%, 100% 0, 0 0); opacity: 0; animation: cr-rays 0.9s 0.2s ease-out forwards; }
+.cr-glow { position: absolute; left: 50%; top: 42%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 240, 255, 0.95), rgba(192, 132, 252, 0.55) 35%, transparent 70%); animation: cr-glow 1s ease-out both, cr-breathe 2s 1s ease-in-out infinite alternate; }
+.cr-sparks { position: absolute; left: 50%; top: 42%; width: 0; height: 0; }
+.cr-spark { --a: calc(var(--x) * 3.6deg); position: absolute; left: 0; top: 0; width: var(--s); height: var(--s); border-radius: 50%; background: #f5e1ff; box-shadow: 0 0 8px #c084fc; opacity: 0; animation: cr-burst 1.4s calc(0.25s + var(--d) * 0.25) ease-out both; }
+.cr-card { margin-top: 2vh; }
+.cr-emblem { display: grid; place-items: center; width: 112px; height: 112px; margin-bottom: 6px; border-radius: 26px; background: radial-gradient(circle at 50% 35%, #4c2a7a, #170c2a); border: 3px solid var(--outline, #000); box-shadow: inset 0 0 0 2px #c084fc, 0 0 36px rgba(192, 132, 252, 0.85), 0 6px 0 rgba(0, 0, 0, 0.5); animation: cr-rise 0.9s 0.15s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+.cr-emblem img { width: 76px; height: 76px; image-rendering: pixelated; }
+.cr-emblem .ico { width: 56px; height: 56px; color: #f5e1ff; }
+.cr-card .cine-kicker, .cr-card .cine-title, .cr-card .cine-sub { animation: ca-card 0.55s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.cr-card .cine-kicker { animation-delay: 0.7s; color: #e9d5ff; }
+.cr-card .cine-title { animation-delay: 0.85s; }
+.cr-card .cine-sub { animation-delay: 1s; }
+@keyframes cr-spin { to { transform: rotate(360deg); } }
+@keyframes cr-rays { to { opacity: 1; } }
+@keyframes cr-glow { from { transform: scale(0); opacity: 0; } 60% { transform: scale(1.3); opacity: 1; } to { transform: scale(1); } }
+@keyframes cr-breathe { to { transform: scale(1.12); opacity: 0.8; } }
+@keyframes cr-burst { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-38vmin); } }
+@keyframes cr-rise { from { opacity: 0; transform: translateY(60px) scale(0.3) rotate(-12deg); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cine *, .cine *::before, .cine *::after { animation: none !important; }
+  .ca-spark, .cr-spark, .ca-ring { display: none; }
+  .ca-card, .ca-gain, .cr-emblem, .cr-card > *, .cine-skip { opacity: 1 !important; }
+  .ca-pillar { transform: translateX(-50%) scaleX(2); opacity: 0.35; }
+}
+
+/* Relic sets: what the later sets still hold (ui/panels.js relicGhosts) */
+.relic-ghosts > small.rg-later { margin: 8px 0 0; color: #475165; letter-spacing: 0.08em; }
+
+/* ---------- Upgrade burst over a relic card (ui/cine.js upgradeBurst) ---------- */
+.up-burst { position: fixed; z-index: 8000; width: 0; height: 0; pointer-events: none; }
+.up-burst > * { position: absolute; left: 0; top: 0; }
+.ub-flash { transform: translate(-50%, -50%); border-radius: 18px; box-shadow: inset 0 0 0 2px var(--c), 0 0 26px var(--c); background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%); opacity: 0; animation: ub-flash 0.6s ease-out; }
+.ub-ring { width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 3px solid var(--c); box-shadow: 0 0 14px var(--c); opacity: 0; animation: ub-ring 0.6s ease-out; }
+.ub-bit { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px var(--c), 0 0 3px var(--c); opacity: 0; animation: ub-bit 0.65s var(--d) ease-out; }
+.ub-label { transform: translate(-50%, -50%); white-space: nowrap; font: 400 22px var(--display); color: #fff; text-shadow: 0 2px 0 #000, 0 0 14px var(--c); opacity: 0; animation: ub-label 1s ease-out; }
+@keyframes ub-flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ub-ring { 0% { opacity: 1; transform: scale(0.4); } 100% { opacity: 0; transform: scale(5); } }
+@keyframes ub-bit { 0% { opacity: 1; transform: translate(0, 0) scale(1.2); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.3); } }
+@keyframes ub-label { 0% { opacity: 0; transform: translate(-50%, -30%) scale(0.6); } 20% { opacity: 1; transform: translate(-50%, -80%) scale(1.15); } 70% { opacity: 1; transform: translate(-50%, -130%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -170%); } }
+
+/* ---------- Salvage: items fly in, shatter, scrap pops out (ui/cine.js salvageBurst) ---------- */
+.salvage-burst { position: fixed; z-index: 8000; width: 0; height: 0; pointer-events: none; }
+.salvage-burst > * { position: absolute; left: 0; top: 0; }
+.sb-item { width: 40px; height: 40px; margin: -20px 0 0 -20px; image-rendering: pixelated; border-radius: 10px; background: #0b1017; box-shadow: 0 0 0 2px var(--c), 0 0 12px var(--c); opacity: 0; animation: sb-in 0.55s var(--d) cubic-bezier(0.55, 0, 0.9, 0.45) both; }
+.sb-flash { width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, rgba(255, 220, 160, 0.8) 25%, rgba(255, 160, 60, 0) 70%); opacity: 0; animation: sb-flash 0.5s 0.55s ease-out both; }
+.sb-shard { width: 9px; height: 5px; margin: -2px 0 0 -4px; background: var(--c); box-shadow: 0 0 6px var(--c); opacity: 0; animation: sb-shard 0.7s 0.58s cubic-bezier(0.1, 0.7, 0.3, 1) both; }
+.sb-chips { display: flex; gap: 6px; transform: translate(-50%, -50%); white-space: nowrap; }
+.sb-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px 4px 5px; border-radius: 999px; font: 400 18px var(--display); color: #fff; background: rgba(11, 16, 23, 0.92); border: 2px solid var(--c); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent), 0 3px 0 rgba(0, 0, 0, 0.5); opacity: 0; animation: sb-chip 1.3s var(--d) cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.sb-chip img { width: 22px; height: 22px; image-rendering: pixelated; }
+@keyframes sb-in { 0% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.6) rotate(-20deg); } 25% { opacity: 1; transform: translate(var(--x), var(--y)) scale(1); } 100% { opacity: 1; transform: translate(0, 0) scale(0.35) rotate(25deg); } }
+@keyframes sb-flash { 0% { opacity: 0; transform: scale(0.3); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes sb-shard { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
+@keyframes sb-chip { 0% { opacity: 0; transform: translateY(10px) scale(0.5); } 18% { opacity: 1; transform: translateY(-14px) scale(1.1); } 75% { opacity: 1; transform: translateY(-28px) scale(1); } 100% { opacity: 0; transform: translateY(-44px); } }
+@media (prefers-reduced-motion: reduce) {
+  .up-burst .ub-bit, .up-burst .ub-ring, .salvage-burst .sb-shard, .salvage-burst .sb-item { display: none; }
+  .ub-label, .sb-chip, .ub-flash { animation-duration: 1.2s; }
+}
