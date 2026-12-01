@@ -3954,3 +3954,41 @@ button.lb-row:active { transform: scale(0.99); }
 .fchip.sfilt { flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: 6px 2px 5px; border-radius: 12px; }
 .fchip.sfilt b { font-weight: 400; font-size: 11.5px; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .fchip.sfilt i { padding: 1px 6px; font-size: 10px; }
+
+/* ---------- Compare: what a kit change takes and gives ---------- */
+.kit-change { margin: 0 0 10px; }
+.kit-change .warn-line { margin-bottom: 6px; }
+.kit-change .warn-line .ico + .ico, .kit-change .warn-line .ico:not(:first-child) { width: 12px; height: 12px; }
+.kc-wb { display: flex; gap: 6px; align-items: flex-start; margin: 0 0 6px; padding: 6px 10px; border-radius: 9px; font-size: 12px; line-height: 1.35; color: #dfe6f0; background: #0d131c; }
+.kc-wb > .ico { width: 14px; height: 14px; flex: none; margin-top: 1px; color: #f2d48a; }
+.kc-wb span .ico { width: 11px; height: 11px; vertical-align: -1px; }
+.kc-wb b.up { color: #86efac; } .kc-wb b.down { color: #fca5a5; }
+.kc-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px; }
+.kc-col { padding: 7px 9px; border-radius: 9px; background: #0d131c; border: 1px solid color-mix(in srgb, var(--k) 45%, transparent); }
+.kc-col.lose { --k: var(--o, #f87171); } .kc-col.gain { --k: var(--c, #86efac); }
+.kc-col h5 { margin: 0 0 4px; font: 400 11px var(--display); letter-spacing: 0.05em; text-transform: uppercase; color: var(--k); }
+.kc-col p { margin: 0 0 4px; font-size: 11.5px; line-height: 1.35; color: #c3ccd9; }
+.kc-col p:last-child { margin-bottom: 0; }
+.kc-col p b { display: block; color: #eef2f7; font-size: 12px; }
+
+/* ---------- Phone skill tray, last word: six equal slots, evenly spaced, whatever their state ---------- */
+/* (earlier rules sized the 3rd slot, locked slots and ready slots each their own way) */
+@media (orientation: portrait) and (max-width: 600px) {
+  #skill-bar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; justify-items: center; align-items: center; }
+  #skill-bar .skill, #skill-bar .skill:nth-child(n), #skill-bar .skill.locked, #skill-bar .skill.ready { width: 100%; max-width: 52px; height: auto; aspect-ratio: 1 / 1; min-height: 0; margin: 0; padding: 0; justify-self: center; align-self: center; flex-shrink: 0; }
+  #skill-bar .skill .sk-ico, #skill-bar .skill.locked .sk-ico, #skill-bar .skill.ready .sk-ico { width: 78%; height: 78%; margin: 0; }
+}
+
+/* The skill-point bar above the tabs says what it is on a phone too (the wide layout has its own line) */
+.xp-mini { display: none; }
+@media (orientation: portrait) and (max-width: 600px) {
+  #global-xp-header { display: flex; align-items: center; gap: 8px; padding: 3px 10px 4px; }
+  #global-xp-header .xp-mini { display: inline-flex; align-items: center; gap: 4px; flex: none; font: 400 10.5px/1 var(--display); letter-spacing: 0.03em; color: #b8c2d1; text-shadow: var(--ink-shadow); white-space: nowrap; }
+  #global-xp-header .xp-mini b { font-weight: 400; color: #f2d48a; }
+  #global-xp-header .xp-mini .ico { width: 11px; height: 11px; color: #f2d48a; }
+  #global-xp-header .xp-bar { flex: 1; min-width: 0; height: 5px; border-radius: 3px; }
+}
+
+/* Subtab rows scroll sideways when they must, and a scroll box clips its edges: room inside for the
+   buttons' raised bottom edge and their alert dots, so only the gold active tab no longer looks whole */
+.subtabs { padding: 4px 3px 6px; margin-top: -4px; margin-left: -3px; margin-right: -3px; margin-bottom: 6px; }
