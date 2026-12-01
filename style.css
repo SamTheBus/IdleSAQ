@@ -1128,7 +1128,6 @@ body, #panel-scroll { background: radial-gradient(120% 60% at 50% 0%, #141c28, v
 .wb-bonuses li.kept .wb-bl-lv { background: #c9a35a; color: #0a0f16; }
 .wb-offer.done { justify-content: center; text-align: center; }
 .wb-form small { display: block; }
-.sq-syn { pointer-events: auto; white-space: nowrap; padding: 4px 8px; border-radius: 9px; font: 800 10.5px var(--font); color: #cfe8ff; background: rgba(8, 12, 18, 0.78); border: 1px solid rgba(115, 190, 220, 0.5); }
 .wb-bonuses { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 3px; }
 .wb-bonuses li { display: flex; gap: 8px; align-items: baseline; font: 600 12px var(--font); color: #6b7280; }
 .wb-bonuses li.on { color: #e9e1cd; }
@@ -3920,8 +3919,38 @@ button.lb-row:active { transform: scale(0.99); }
 /* (on a phone, where the field is tall; a wide screen keeps its row, which steps under the boss bar) */
 @media (orientation: portrait) and (max-width: 600px) {
   #squad-bar, #canvas-container.boss-up #squad-bar { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; right: auto; }
-  #squad-bar .sq-syn { max-width: 96px; white-space: normal; line-height: 1.15; }
   /* right under the hero plate (gold and souls are part of it), clear of the recruits on the ground */
   #squad-bar, #canvas-container.boss-up #squad-bar { top: calc(8px + var(--plates-h, 50px) + 4px); gap: 7px; }
-  #squad-bar .sq-syn { padding: 3px 6px; font-size: 9.5px; }
 }
+
+/* ---------- Sack salvage: a rarity track per setting, filled up to the pick ---------- */
+.sv-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sv-line b { font: 700 15px var(--serif); color: var(--parch); }
+.sv-val { font: 400 12.5px var(--display); letter-spacing: 0.03em; color: var(--r, var(--muted)); text-shadow: var(--ink-shadow); }
+.rtrack { display: flex; gap: 6px; align-items: stretch; }
+.rt-cells { flex: 1; display: flex; gap: 3px; padding: 3px; border-radius: 12px; background: #0a0f16; border: 2px solid var(--outline); }
+.rt-cell { flex: 1; min-height: 34px; margin: 0; padding: 0; border: 0; border-radius: 8px; font: 400 14px var(--display); color: color-mix(in srgb, var(--r) 80%, #fff); text-shadow: var(--ink-shadow); background: color-mix(in srgb, var(--r) 12%, #151c27); touch-action: manipulation; }
+.rt-cell.fill { color: #fff; background: linear-gradient(180deg, color-mix(in srgb, var(--r) 75%, #fff 10%), color-mix(in srgb, var(--r) 55%, #000 25%)); }
+.rt-cell.on { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0 10px color-mix(in srgb, var(--r) 60%, transparent); }
+.rt-cell:active, .rt-off:active { transform: scale(0.95); }
+.rt-off { margin: 0; padding: 0 14px; border-radius: 12px; border: 2px solid var(--outline); background: #151c27; color: var(--muted); font: 400 13px var(--display); text-shadow: var(--ink-shadow); touch-action: manipulation; }
+.rt-off.on { color: #fff; background: linear-gradient(180deg, #4a5468, #2a3242); }
+.sv-sub { display: block; margin-top: 6px; font-size: 11px; color: var(--muted); }
+.sv-div { border: 0; border-top: 1px solid var(--frame-dim); margin: 14px 0 12px; }
+.salvage-card .rtrack + .row, .salvage-card .rtrack + .confirm-row { margin-top: 10px; }
+.sv-foot { display: flex; gap: 6px; align-items: flex-start; margin: 12px 0 0; font-size: 11px; line-height: 1.35; color: var(--muted); }
+.sv-foot svg { flex: none; width: 13px; height: 13px; margin-top: 1px; }
+
+/* the gear type's possible lines sit behind a small i by the bag list */
+.eq-listhead .eq-info { margin-left: 0; width: 26px; height: 26px; flex: none; }
+.eq-listhead .eq-info .ico { width: 16px; height: 16px; }
+.eq-listhead .eq-info.on { background: #2a3445; }
+.eq-listhead + .eq-rules { margin: 8px 0 4px; }
+
+/* ---------- Sack filters: one even row that fits the screen; the sort sits in the header ---------- */
+.sack-head .fchip.sort { margin-left: auto; padding: 6px 10px; font-size: 12px; }
+.sack-head .fchip.sort + .info-btn { margin-left: 0; }
+.sack-filters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 2px 0 12px; }
+.fchip.sfilt { flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: 6px 2px 5px; border-radius: 12px; }
+.fchip.sfilt b { font-weight: 400; font-size: 11.5px; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.fchip.sfilt i { padding: 1px 6px; font-size: 10px; }
