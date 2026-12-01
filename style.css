@@ -3581,3 +3581,12 @@ button.bcard:focus-visible { outline: 2px solid var(--tc); outline-offset: 2px; 
 .qchest.just-ready .qchest-art { animation: qr-jump 0.7s 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
 @keyframes qr-jump { 0% { transform: none; } 35% { transform: translateY(-18px) scale(1.12) rotate(-4deg); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .quest-burst .qb-bit, .qb-ring { display: none; } .qc.just, .qc.just .q-check, .qchest-track i.just, .qchest.just-ready .qchest-art { animation: none !important; } }
+
+/* cloud save status in the settings */
+.cloud-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 6px; }
+.cloud-box > div { display: flex; flex-direction: column; gap: 2px; align-items: center; padding: 8px 4px; border-radius: 9px; background: rgba(0, 0, 0, 0.28); box-shadow: inset 0 0 0 1px rgba(95, 211, 110, 0.3); text-align: center; }
+.cloud-box small { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.cloud-box b { font-size: 13px; color: #bbf7d0; }
+.cloud-box.trouble > div { box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.4); }
+.cloud-box.trouble b { color: #fecaca; }
+.cloud-why { color: #fca5a5; }
