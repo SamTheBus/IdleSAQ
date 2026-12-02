@@ -1550,9 +1550,12 @@ img.cur.altar-star { width: 58px; height: 58px; margin: 0; filter: drop-shadow(0
   #battle #log-panel { flex: none; max-height: 28%; overflow-y: auto; margin: 4px 6px 6px; }
 
   /* the handle on top of the panel */
-  #panel-handle { grid-area: handle; position: relative; z-index: 3; display: flex; justify-content: center; align-items: center; height: 20px; cursor: pointer; touch-action: none; background: linear-gradient(180deg, #18202c, #0f151e); border-top: 1px solid var(--frame-dim); box-shadow: 0 -6px 14px rgba(0, 0, 0, 0.4); }
+  #panel-handle { grid-area: handle; position: relative; z-index: 3; display: flex; justify-content: center; align-items: center; height: 28px; cursor: pointer; touch-action: none; background: linear-gradient(180deg, #18202c, #0f151e); border-top: 1px solid var(--frame-dim); box-shadow: 0 -6px 14px rgba(0, 0, 0, 0.4); }
   #panel-handle i { width: 42px; height: 4px; border-radius: 2px; background: #5b6577; transition: background 0.2s; }
   #panel-handle:active i { background: var(--frame); }
+  #panel-handle .ph-x { position: absolute; right: 6px; top: 0; bottom: 0; width: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: #9aa6b8; cursor: pointer; }
+  #panel-handle .ph-x .ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+  #panel-handle .ph-x:active { color: var(--frame); }
   #game-container[data-panel='closed'] #panel-handle { display: none; }
   #game-container[data-panel='closed'] #panel-scroll { visibility: hidden; }
   #game-container[data-panel='closed'] #menu-panel .tab.active { background: none; box-shadow: none; }
@@ -3992,3 +3995,42 @@ button.lb-row:active { transform: scale(0.99); }
 /* Subtab rows scroll sideways when they must, and a scroll box clips its edges: room inside for the
    buttons' raised bottom edge and their alert dots, so only the gold active tab no longer looks whole */
 .subtabs { padding: 4px 3px 6px; margin-top: -4px; margin-left: -3px; margin-right: -3px; margin-bottom: 6px; }
+
+/* ==========================================================================
+   Phones in portrait: a dense Hero page. The panel covers half the screen, so the page is built from
+   thin rows: the gear types are one row of eight icons (the open type is named in the list's heading),
+   the hero line and the worn piece are slim, and the bag's rows sit close together.
+   ========================================================================== */
+@media (orientation: portrait) and (max-width: 600px) {
+  #panel .hero-subs .subtab { min-height: 32px; padding: 4px; }
+  #panel .eqv { gap: 7px; }
+  #panel .eq-top { gap: 6px; padding: 5px 6px; border-radius: 12px; }
+  #panel .eq-kit > b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #panel .eq-kit { display: flex; align-items: center; gap: 6px; }
+  #panel .eq-kit > b { display: none; }
+  #panel .eq-kit .eq-look { order: 2; flex: none; position: static; margin: 0; padding: 6px 7px; font-size: 0; gap: 0; }
+  #panel .eq-kit .sum-stats { flex: 1; min-width: 0; flex-wrap: nowrap; overflow: hidden; margin: 0; }
+  #panel .eq-worn .eq-wi small { display: none; }
+  #panel .eq-kit .sum-stats { gap: 4px; font-size: 11.5px; }
+  #panel .eq-kit .sum-stats span { padding: 2px 6px 2px 4px; gap: 3px; }
+  #panel .btn.eq-all { flex-direction: row; gap: 5px; align-items: baseline; padding: 6px 8px; font-size: 12.5px; white-space: nowrap; }
+  #panel .eq-kinds { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+  #panel .eq-kind { padding: 3px; gap: 0; border-radius: 10px; }
+  #panel .eq-kind small { display: none; }
+  #panel .eq-kind .eq-art { max-width: 40px; border-radius: 8px; }
+  #panel .eq-kind .eq-lv { display: none; }
+  #panel .eq-kind .eq-up { top: -3px; right: -3px; width: 14px; height: 14px; }
+  #panel .eq-kind .eq-up::after { width: 4px; height: 4px; border-width: 2px 0 0 2px; }
+  #panel .eq-worn { padding: 6px 10px; gap: 10px; border-radius: 12px; }
+  #panel .eq-worn .eq-art.lg, #panel .eq-worn.empty .eq-art { width: 44px; height: 44px; border-radius: 10px; }
+  #panel .eq-wi b { font-size: 14.5px; }
+  #panel .eq-listhead b { font-size: 14px; }
+  #panel .eq-list { padding: 3px; border-radius: 12px; }
+  #panel .eq-row { padding: 5px 6px 5px 5px; gap: 8px; }
+  #panel .eq-row .eq-art { width: 38px; height: 38px; }
+  #panel .eq-row + .eq-row::before { left: 52px; }
+  #panel .eq-row .btn { min-height: 34px; }
+}
+@media (orientation: portrait) and (max-width: 395px) { #panel .btn.eq-all small { display: none; } #panel .eq-kit .sum-stats { font-size: 11px; } }
+/* With the panel closed the skill buttons sit just above the tabs: the update notice stays clear of them. */
+@media (orientation: portrait) and (max-width: 600px) { body:has(#game-container[data-panel='closed']) #update-banner-v1 { bottom: calc(160px + env(safe-area-inset-bottom, 0px)); } }
