@@ -4034,3 +4034,86 @@ button.lb-row:active { transform: scale(0.99); }
 @media (orientation: portrait) and (max-width: 395px) { #panel .btn.eq-all small { display: none; } #panel .eq-kit .sum-stats { font-size: 11px; } }
 /* With the panel closed the skill buttons sit just above the tabs: the update notice stays clear of them. */
 @media (orientation: portrait) and (max-width: 600px) { body:has(#game-container[data-panel='closed']) #update-banner-v1 { bottom: calc(160px + env(safe-area-inset-bottom, 0px)); } }
+
+/* ==========================================================================
+   Phones in portrait: the other menus, dense. Same idea as the Hero page above: thin rows, less
+   padding, the main button within reach of the half-height panel. Layout only; nothing is removed
+   that is not also said elsewhere on the page.
+   ========================================================================== */
+@media (orientation: portrait) and (max-width: 600px) {
+  /* shared pieces */
+  #panel .buy-bar { padding-top: 5px; padding-bottom: 5px; margin-bottom: 6px; }
+  #panel .buy-seg { min-height: 30px; font-size: 14px; }
+  #panel .wb-head { margin-bottom: 6px; }
+  #panel p.hint { font-size: 11.5px; line-height: 1.3; margin: 4px 0 6px; }
+
+  /* Hero: Skill Tree and Actives */
+  #panel .tree-tab { padding: 3px 2px; }
+  #panel .tree-grid { padding: 6px 4px 8px; gap: 2px; }
+  #panel .tnode { gap: 3px; padding: 2px 0; }
+  #panel .tree-gate { margin: 8px 4px 7px; }
+  #panel .act-line { padding-top: 6px; padding-bottom: 6px; }
+
+  /* Warband: the field strip, the Drill and the roster */
+  #panel .wb-squad { margin: 6px 0; padding: 6px 7px 7px; }
+  #panel .wb-squad-head { margin-bottom: 5px; }
+  #panel .wb-squad-head small.muted { display: none; }
+  #panel .wb-slots { gap: 4px; }
+  #panel .wb-slot { padding: 4px 3px; gap: 2px; }
+  #panel .wb-slot small { -webkit-line-clamp: 2; }
+  #panel .wb-drill, #panel .wb-offer { gap: 9px; padding: 6px 8px; margin-bottom: 6px; border-radius: 12px; }
+  #panel .wb-drill .wb-art, #panel .wb-row .wb-art { width: 44px; height: 44px; border-radius: 10px; }
+  #panel .wb-offer.done small.muted { display: none; }
+  #panel .wb-list { gap: 5px; margin-top: 6px; }
+  #panel .wb-row { padding: 4px 6px 4px 5px; gap: 6px; border-radius: 12px; }
+  #panel .wb-row-info { gap: 8px; }
+  #panel .wb-lvl { min-height: 40px; }
+
+  /* Sack: six to a row */
+  #panel .sack-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+
+  /* Forge */
+  #panel .fseg { margin-bottom: 6px; }
+  #panel .fseg button { flex-direction: row; justify-content: center; gap: 6px; padding: 7px 2px; }
+  #panel .forge-card { padding: 9px 10px; margin-bottom: 8px; border-radius: 14px; }
+  #panel .fc-head { gap: 10px; padding-bottom: 6px; margin-bottom: 6px; }
+  #panel .fc-art { width: 48px; height: 48px; border-radius: 10px; }
+  #panel .fc-list { margin-bottom: 6px; }
+  #panel .fc-list li { padding: 4px 0; }
+  #panel .fc-note { margin: 2px 0 6px; }
+  #panel .fc-costs { padding: 5px 9px; margin-bottom: 8px; }
+  #panel .fc-costs .cost { margin: 2px 0; }
+
+  /* Ascend: the button comes straight under the Stardust number; relic cards are tighter */
+  #panel .altar { display: flex; flex-direction: column; align-items: center; padding: 10px 12px; margin-bottom: 10px; border-radius: 14px; }
+  #panel .altar-glow { width: 56px; height: 56px; margin-bottom: 2px; }
+  #panel .altar-glow .altar-star { width: 36px; height: 36px; }
+  #panel .altar-num { font-size: 28px; }
+  #panel .altar > .row { order: 1; width: 100%; margin: 8px 0 4px; }
+  #panel .altar-hwm, #panel .altar-sp, #panel .altar-keep { order: 2; }
+  #panel .altar-keep { width: 100%; margin-bottom: 0; }
+  #panel .star-title { margin: 6px 0; }
+  #panel .discover-card { padding: 6px 9px; margin-bottom: 6px; border-radius: 12px; }
+  #panel .star-grid { gap: 6px; }
+  #panel .star-card { padding: 8px; gap: 4px; border-radius: 12px; }
+  #panel .star-card .sc-emblem { width: 28px; height: 28px; }
+  #panel .star-card .sc-desc { font-size: 11px; line-height: 1.3; }
+  #panel .star-card .btn, #panel .star-card .sc-done { min-height: 32px; }
+
+  /* Vault */
+  #panel .vf-foe { gap: 10px; padding: 8px 10px; border-radius: 12px; }
+  #panel .vf-portrait { width: 60px; height: 60px; }
+  #panel .vf-portrait img { width: 56px; height: 56px; }
+  #panel .vf-stage { margin: 6px 0; padding: 8px 10px; gap: 6px; }
+
+  /* Market: an offer is one row, its price on the right */
+  #panel .mk-deal { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; padding: 8px 10px; border-radius: 14px; }
+  #panel .mk-deal-tag { grid-column: 1 / -1; }
+  #panel .mk-deal .mk-buy { width: auto; min-width: 104px; }
+  #panel .mk-grid { gap: 5px; }
+  #panel .mk-offer { flex-direction: row; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 12px; }
+  #panel .mk-look { flex: 1; min-width: 0; grid-template-columns: 44px minmax(0, 1fr); column-gap: 9px; row-gap: 2px; }
+  #panel .mk-ico { width: 44px; height: 44px; border-radius: 10px; }
+  #panel .mk-ico img { width: 34px; height: 34px; }
+  #panel .mk-offer .mk-buy { flex: none; width: auto; min-width: 100px; }
+}
