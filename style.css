@@ -4122,3 +4122,39 @@ button.lb-row:active { transform: scale(0.99); }
   #panel .mk-ico img { width: 34px; height: 34px; }
   #panel .mk-offer .mk-buy { flex: none; width: auto; min-width: 100px; }
 }
+
+/* ---------- Junk and favorites: the mark on a bag row, the tags, and the two salvage buttons ---------- */
+.eq-mark { flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 10px; color: #6f7a8c; background: rgba(8, 12, 18, 0.5); border: 1px solid #253042; }
+.eq-mark .ico { width: 15px; height: 15px; }
+button.eq-mark { cursor: pointer; }
+.eq-mark.junk { color: #1b1408; background: linear-gradient(180deg, #e8a25c, #b8642a); border-color: #4a2a00; }
+.eq-mark.fav { color: #ff8fa3; border-color: rgba(255, 143, 163, 0.4); background: rgba(255, 143, 163, 0.08); }
+.eq-tag.junk { color: #ffd0a3; background: rgba(232, 162, 92, 0.14); border: 1px solid rgba(232, 162, 92, 0.4); line-height: 14px; }
+.eq-row:has(.eq-mark.junk) .eq-pick b { opacity: 0.6; }
+.junk-btn.on { color: #1b1408; background: linear-gradient(180deg, #e8a25c, #b8642a); }
+.salvage-card .sv-two .btn { min-width: 0; }
+.salvage-card .sv-two .btn small { flex-wrap: wrap; justify-content: center; gap: 4px 8px; font-size: 11.5px; opacity: 0.9; }
+.salvage-card .sv-warn { display: flex; align-items: center; gap: 6px; font-weight: 700; color: #ffd0a3; }
+.salvage-card .sv-warn .ico { width: 14px; height: 14px; flex: none; }
+.salvage-card .sv-foot { margin-top: 10px; }
+@media (orientation: portrait) and (max-width: 600px) {
+  #panel .eq-mark { width: 30px; height: 34px; border-radius: 9px; }
+  #panel .eq-row .eq-delta { min-width: 50px; padding: 4px 5px; font-size: 13px; }
+  #panel .eq-row .btn { min-width: 58px; padding: 4px 8px; }
+}
+
+/* ---------- The Offering at the Gate (a card at the head of the relics) and the buy bar's mode button ---------- */
+.offer-grid { grid-template-columns: minmax(0, 1fr); margin-bottom: 10px; }
+.offer-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 3px; align-items: center; border-color: rgba(192, 132, 252, 0.55); }
+.offer-card > * { grid-column: 1; }
+.offer-card > .btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: auto; min-width: 104px; padding-left: 12px; padding-right: 12px; }
+.buy-seg.buy-mode { flex: 0 0 38px; color: #f2c55c; }
+
+/* ---------- Fury: the bar under the hero's health, and the bar pick on the Actives page ---------- */
+.plate-fury { position: relative; height: 7px; margin-top: 3px; border-radius: 4px; overflow: hidden; background: rgba(8, 12, 18, 0.8); box-shadow: inset 0 0 0 1px rgba(255, 150, 70, 0.35); }
+.plate-fury > i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: linear-gradient(90deg, #c2410c, #fb923c 70%, #fde68a); transition: width 0.15s linear; }
+.plate-fury > b { position: absolute; right: 4px; top: -3px; font: 800 9px/13px var(--font); color: #fff; text-shadow: 0 1px 2px #000, 0 0 3px #000; font-variant-numeric: lining-nums tabular-nums; }
+#game-container[data-panel='full'] .plate-fury { display: none; }
+.act-tree { margin-left: 2px; }
+.act-slot { margin-left: 6px; padding: 2px 9px; border-radius: 999px; font: 800 10.5px/16px var(--font); letter-spacing: 0.04em; text-transform: uppercase; color: #8a94a6; background: transparent; border: 1px solid #2c3646; cursor: pointer; }
+.act-slot.on { color: #1b1408; background: linear-gradient(180deg, #f7dc93, #d9ac4f); border-color: #4a2a00; }
