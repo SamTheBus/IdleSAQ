@@ -4158,3 +4158,16 @@ button.eq-mark { cursor: pointer; }
 .act-tree { margin-left: 2px; }
 .act-slot { margin-left: 6px; padding: 2px 9px; border-radius: 999px; font: 800 10.5px/16px var(--font); letter-spacing: 0.04em; text-transform: uppercase; color: #8a94a6; background: transparent; border: 1px solid #2c3646; cursor: pointer; }
 .act-slot.on { color: #1b1408; background: linear-gradient(180deg, #f7dc93, #d9ac4f); border-color: #4a2a00; }
+
+/* ---------- Recruit rows: the next damage step and the next named bonus; the drop odds button ---------- */
+.wb-row-sub small b { color: #e9e1cd; font-weight: 800; }
+.wb-row-next { display: block; font: 600 10px/1.3 var(--font); color: #7d8799; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: lining-nums; }
+.wb-row-next b { color: var(--c); font-weight: 800; }
+.wb-bl-name { margin-right: 6px; font-weight: 800; color: inherit; }
+.wb-bonuses li.on .wb-bl-name { color: var(--c); }
+.eq-odds { margin: 8px 0; }
+.eq-odds-btn { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 12px; border-radius: 10px; font: 700 12px var(--font); color: #f2d48a; background: #0a0f16; border: 1px solid var(--frame-dim); cursor: pointer; }
+.eq-odds-btn svg { width: 16px; height: 16px; flex: none; }
+.eq-odds-btn i { margin-left: auto; font-style: normal; font-size: 10.5px; color: #7d8799; text-transform: uppercase; letter-spacing: 0.04em; }
+.eq-odds-btn.on { background: #2a2516; }
+.eq-odds .wb-help { margin-top: 6px; }
