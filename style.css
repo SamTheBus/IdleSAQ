@@ -2974,6 +2974,7 @@ button[data-act] { -webkit-user-select: none; user-select: none; -webkit-touch-c
 #chest-pop.show { display: grid; animation: cp-fade 0.25s ease-out; }
 .cp-stage { position: relative; display: grid; justify-items: center; gap: 14px; padding: 20px; --glow: #ffcf6a; }
 .cp-stage.cp-weekly { --glow: #c99bff; }
+.cp-stage.cp-gear { --glow: #9fdcff; }
 .cp-rays { position: absolute; left: 50%; top: 110px; width: 0; height: 0; animation: cp-spin 14s linear infinite; }
 .cp-rays i { position: absolute; left: -14px; bottom: 0; width: 28px; height: 340px; transform-origin: 50% 100%; transform: rotate(var(--r)); background: linear-gradient(0deg, color-mix(in srgb, var(--glow) 55%, transparent), transparent 80%); clip-path: polygon(50% 100%, 0 0, 100% 0); opacity: 0; animation: cp-ray 0.6s 0.25s ease-out forwards; }
 .cp-chest { position: relative; width: 190px; height: 172px; animation: cp-chest 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
@@ -4185,3 +4186,55 @@ button.eq-mark { cursor: pointer; }
   #skill-bar .skill.running .sk-text small { padding: 0; border: 0; background: none; box-shadow: none; font: 400 17px/1 var(--display); color: #fff; text-shadow: 0 2px 0 #000, 0 0 6px #000, 0 0 2px #000; }
   #skill-bar .skill.cooling .sk-text small { color: #ffc58a; }
 }
+
+/* Luminous Souls and Perks */
+:root { --lum: #ffb6c1; --lum-deep: #3a1f2b; }
+.cur.lum, .rw.lum img { filter: hue-rotate(260deg) saturate(1.6) brightness(1.35) drop-shadow(0 0 4px var(--lum)); }
+.lum-chip { border-color: var(--lum); color: var(--lum); display: inline-flex; align-items: center; gap: 4px; }
+.perks { display: grid; gap: 10px; }
+.perk-card { border: 1px solid #2a3344; border-radius: 12px; padding: 10px 12px; background: #0e141d; display: grid; gap: 6px; }
+.perk-card.on { border-color: var(--lum); box-shadow: 0 0 0 1px var(--lum-deep) inset, 0 0 14px rgba(255, 182, 193, 0.12); }
+.perk-top { display: flex; align-items: center; gap: 8px; }
+.perk-top b { font-family: var(--serif); font-size: 15px; color: var(--parch, #eee); flex: 1; min-width: 0; }
+.perk-ico .ico { width: 18px; height: 18px; color: var(--lum); }
+.perk-pips { display: inline-flex; gap: 3px; }
+.perk-pips i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid #4a5468; }
+.perk-pips i.on { background: var(--lum); border-color: var(--lum); }
+.perk-now, .perk-next, .perk-time { margin: 0; font-size: 12.5px; line-height: 1.35; }
+.perk-time { color: var(--lum); display: flex; align-items: center; gap: 4px; }
+.perk-time .ico { width: 13px; height: 13px; }
+.perk-max { font-size: 12px; color: var(--lum); font-weight: 700; }
+.perk-card .btn { justify-self: start; }
+
+/* Recruit purchase effects (ui/wbfx.js): drawn on a fixed layer over the row */
+.wbfx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.wbfx-glow { position: fixed; border-radius: 14px; --fc: #ffd75a; animation: wbfx-glow 0.9s ease-out forwards; }
+.wbfx-glow.level { box-shadow: inset 0 0 0 2px rgba(255, 215, 90, 0.55); }
+.wbfx-glow.hire { box-shadow: inset 0 0 0 2px #7ee787, 0 0 18px rgba(126, 231, 135, 0.35); }
+.wbfx-glow.step { box-shadow: inset 0 0 0 2px #7cc4ff, 0 0 22px rgba(124, 196, 255, 0.45); background: linear-gradient(90deg, transparent, rgba(124, 196, 255, 0.16), transparent); }
+.wbfx-glow.bonus { box-shadow: inset 0 0 0 2px #c58cff, 0 0 26px rgba(197, 140, 255, 0.5); background: linear-gradient(90deg, transparent, rgba(197, 140, 255, 0.2), transparent); }
+.wbfx-glow.evolve { box-shadow: inset 0 0 0 3px var(--fc), 0 0 40px var(--fc); background: radial-gradient(ellipse at 20% 50%, var(--fc), transparent 70%); animation-duration: 1.4s; }
+@keyframes wbfx-glow { 0% { opacity: 0; transform: scale(0.98); } 15% { opacity: 1; transform: scale(1.01); } 100% { opacity: 0; transform: scale(1); } }
+.wbfx-ring { position: fixed; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 3px solid #ffd75a; animation: wbfx-ring 0.7s ease-out forwards; }
+.wbfx-ring.step { border-color: #7cc4ff; } .wbfx-ring.bonus { border-color: #c58cff; } .wbfx-ring.hire { border-color: #7ee787; }
+.wbfx-ring.evolve { border-color: #fff; border-width: 4px; }
+@keyframes wbfx-ring { from { opacity: 1; transform: scale(0.5); } to { opacity: 0; transform: scale(2.2); } }
+.wbfx-text { position: fixed; transform: translate(-50%, -50%); display: grid; justify-items: center; white-space: nowrap; animation: wbfx-rise 1.6s ease-out forwards; }
+.wbfx-text b { font: 400 22px/1 var(--display); letter-spacing: 0.02em; color: #ffd75a; -webkit-text-stroke: 1px #000; paint-order: stroke fill; text-shadow: 0 2px 0 #000; }
+.wbfx-text small { font: 700 10.5px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 2px #000; margin-top: 2px; }
+.wbfx-text.level { animation-duration: 0.8s; } .wbfx-text.level b { font-size: 18px; }
+.wbfx-text.step b { color: #9ad4ff; font-size: 24px; }
+.wbfx-text.hire b { color: #7ee787; }
+.wbfx-text.bonus b { color: #d9b3ff; font-size: 22px; }
+.wbfx-text.evolve b { color: var(--fc, #ffd75a); font-size: 30px; }
+@keyframes wbfx-rise { 0% { opacity: 0; transform: translate(-50%, -30%) scale(0.6); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } 22% { transform: translate(-50%, -50%) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -120%) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .wbfx-glow, .wbfx-ring, .wbfx-text { animation-duration: 0.01s !important; } }
+
+/* Equipment chests (sim/items.js openChests): the HUD button, the reveal list, the Sack note */
+.hud-modes .round-btn.chests { overflow: visible; background: radial-gradient(circle at 50% 40%, #4a3414, #1a1208); animation: pk-bob 1.6s ease-in-out infinite; }
+.hud-modes .round-btn.chests svg { width: 30px; height: 26px; }
+.hud-modes .round-btn.chests .pk-count { position: absolute; top: -5px; right: -6px; min-width: 18px; padding: 2px 4px; border-radius: 9px; background: #ef4444; color: #fff; font: 800 10px/1.1 var(--font); font-style: normal; border: 1.5px solid var(--outline); }
+.cp-list { display: grid; gap: 10px; max-height: min(46vh, 420px); overflow-y: auto; overscroll-behavior: contain; padding: 6px 8px 10px; margin-top: 6px; -webkit-overflow-scrolling: touch; }
+.cp-list .cp-item { min-width: 0; width: min(340px, calc(100vw - 56px)); }
+.eq-source { display: block; margin: 6px 0; }
+.eq-source .ico { width: 14px; height: 14px; vertical-align: -2px; }
