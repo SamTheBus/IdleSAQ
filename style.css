@@ -4171,3 +4171,17 @@ button.eq-mark { cursor: pointer; }
 .eq-odds-btn i { margin-left: auto; font-style: normal; font-size: 10.5px; color: #7d8799; text-transform: uppercase; letter-spacing: 0.04em; }
 .eq-odds-btn.on { background: #2a2516; }
 .eq-odds .wb-help { margin-top: 6px; }
+
+/* ---------- Skill states, plainly (like TT2's skill timers) ----------
+   Running: a ring in the skill's colour runs down round the button, the seconds left big in the middle.
+   Waiting for Fury: the icon darkens by what is still needed, and the chip says how much. Ready: lit. */
+#skill-bar .skill.running .sk-ico::after { background: none; }
+#skill-bar .skill.running::before { content: ''; position: absolute; inset: -4px; z-index: 1; border-radius: 50%; pointer-events: none; padding: 4px; background: conic-gradient(var(--c) var(--run), rgba(4, 7, 11, 0.6) 0); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--c) 70%, transparent)); }
+.plate-fury { grid-column: 1 / -1; width: 100%; max-width: 156px; height: 12px; }
+.plate-fury > b { top: 0; left: 6px; right: auto; font: 800 9.5px/12px var(--font); }
+@media (orientation: portrait) and (max-width: 600px) {
+  #skill-bar .skill.running .sk-ico { filter: brightness(0.62) saturate(0.9); }
+  #skill-bar .skill.running .sk-text { inset: 0; left: 0; bottom: 0; transform: none; display: grid; place-items: center; z-index: 2; }
+  #skill-bar .skill.running .sk-text small { padding: 0; border: 0; background: none; box-shadow: none; font: 400 17px/1 var(--display); color: #fff; text-shadow: 0 2px 0 #000, 0 0 6px #000, 0 0 2px #000; }
+  #skill-bar .skill.cooling .sk-text small { color: #ffc58a; }
+}
