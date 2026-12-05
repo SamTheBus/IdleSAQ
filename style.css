@@ -2938,6 +2938,7 @@ button[data-act] { -webkit-user-select: none; user-select: none; -webkit-touch-c
 /* reward tiles: art on a dark plate, the amount on a ribbon */
 .rw { position: relative; display: grid; justify-items: center; width: 54px; padding: 6px 0 0; border-radius: 11px; background: radial-gradient(circle at 50% 35%, #2b3647, #121923 75%); box-shadow: 0 0 0 2px #0b1015, inset 0 0 0 1px #33415a, inset 0 2px 0 rgba(255, 255, 255, 0.08); }
 .rw img { width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45)); }
+.rw.pack svg { width: 30px; height: 30px; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45)); }
 .rw b { margin-top: 3px; width: 100%; padding: 3px 0 4px; border-radius: 0 0 10px 10px; text-align: center; font: 400 11.5px/1 var(--display); letter-spacing: 0.02em; color: #fff; text-shadow: 0 1px 0 #000; background: rgba(0, 0, 0, 0.45); }
 .rw.key { box-shadow: 0 0 0 2px #0b1015, inset 0 0 0 1px #8a6a2a, inset 0 2px 0 rgba(255, 255, 255, 0.08); }
 .rw.dust { box-shadow: 0 0 0 2px #0b1015, inset 0 0 0 1px #6b4fa0, inset 0 2px 0 rgba(255, 255, 255, 0.08); }
@@ -2966,7 +2967,7 @@ button[data-act] { -webkit-user-select: none; user-select: none; -webkit-touch-c
   .qchest-done { grid-auto-flow: column; justify-content: center; align-items: center; gap: 6px; }
   .qchest-done .ico { width: 24px; height: 24px; padding: 4px; }
   .rw { width: 48px; }
-  .rw img { width: 26px; height: 26px; }
+  .rw img, .rw.pack svg { width: 26px; height: 26px; }
 }
 
 /* the opening moment */
@@ -2987,7 +2988,7 @@ button[data-act] { -webkit-user-select: none; user-select: none; -webkit-touch-c
 .cp-tiles { display: flex; gap: 12px; }
 .cp-tiles .rw-tile { animation: cp-tile 0.45s var(--d) cubic-bezier(0.2, 1.8, 0.4, 1) both; }
 .cp-tiles .rw { width: 74px; padding-top: 9px; border-radius: 14px; }
-.cp-tiles .rw img { width: 42px; height: 42px; }
+.cp-tiles .rw img, .cp-tiles .rw.pack svg { width: 42px; height: 42px; }
 .cp-tiles .rw b { font-size: 15px; padding: 5px 0 6px; border-radius: 0 0 13px 13px; }
 .cp-collect { min-width: 160px; padding: 12px 24px; font-size: 17px; animation: cp-up 0.35s var(--d) ease-out both; }
 @keyframes cp-fade { from { opacity: 0; } }
