@@ -1435,7 +1435,7 @@ img.cur.altar-star { width: 58px; height: 58px; margin: 0; filter: drop-shadow(0
 .sc-emblem img { width: 26px; height: 26px; display: block; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
 .star-card:not(.lit) .sc-emblem img { opacity: 0.55; filter: grayscale(0.5) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
 
-/* ---------- Equipment: TT2-style, one gear type at a time ---------- */
+/* ---------- Equipment: one gear type at a time ---------- */
 .eqv { display: flex; flex-direction: column; gap: 12px; }
 /* the hero's totals and the one-tap upgrade */
 .eq-top { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; border-radius: 14px; background: radial-gradient(120% 140% at 0 0, color-mix(in srgb, var(--c) 14%, transparent), transparent 60%), linear-gradient(180deg, #141b26, #0d131c); border: 1px solid #222c3a; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); }
@@ -1522,7 +1522,7 @@ img.cur.altar-star { width: 58px; height: 58px; margin: 0; filter: drop-shadow(0
 .eq-kitnote p b { flex: none; width: 58px; color: #6f7a8c; font-weight: 700; }
 @media (max-width: 380px) { .eq-delta { min-width: 50px; padding: 4px 6px; } .eq-row .btn { min-width: 60px; padding: 4px 9px; } .eq-pick b { font-size: 13.5px; } }
 
-/* ---------- Buy amount bar (TT2-style ×1 / ×10 / ×100 / Max), pinned while the list scrolls ---------- */
+/* ---------- Buy amount bar (×1 / ×10 / ×100 / Max), pinned while the list scrolls ---------- */
 .buy-bar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 4px; margin: -10px -10px 10px; padding: 8px 10px; background: linear-gradient(180deg, #0f151e 70%, rgba(15, 21, 30, 0.92)); border-bottom: 1px solid #1c2533; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35); }
 .buy-bar > small { font: 800 10px var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: #7d8799; margin-right: 4px; }
 .buy-seg { flex: 1; min-height: 36px; border-radius: 9px; background: #111823; border: 1px solid #222c3a; color: #aab4c4; font: 800 14px var(--font); font-variant-numeric: lining-nums; }
@@ -1535,7 +1535,7 @@ img.cur.altar-star { width: 58px; height: 58px; margin: 0; filter: drop-shadow(0
 .plate-wb b { color: #ffe3a3; font-variant-numeric: lining-nums; }
 
 /* ==========================================================================
-   Phones in portrait: a TT2-style screen. The battle is tall and carries its own controls (stage and
+   Phones in portrait: a screen. The battle is tall and carries its own controls (stage and
    Hold under the health bars, skills in the bottom corners, a thin progress bar on its bottom edge).
    The tabs open a panel over the lower part; the open tab folds it away, the handle resizes it.
    ========================================================================== */
@@ -3311,7 +3311,7 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
 .sq[data-form]:not([data-form='0']) b { background: var(--fc); }
 .sq .fmark { top: -6px; left: -6px; transform: scale(0.85); transform-origin: top left; }
 
-/* Phones: the skill tray is one slim row of six buttons (icon, with its cooldown on it), as in TT2,
+/* Phones: the skill tray is one slim row of six buttons (icon, with its cooldown on it),
    so the battlefield keeps the room. The name is in each button's title and the skill tree. */
 @media (orientation: portrait) and (max-width: 600px) {
   #skill-bar { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; padding: 5px 8px 6px; }
@@ -4173,7 +4173,7 @@ button.eq-mark { cursor: pointer; }
 .eq-odds-btn.on { background: #2a2516; }
 .eq-odds .wb-help { margin-top: 6px; }
 
-/* ---------- Skill states, plainly (like TT2's skill timers) ----------
+/* ---------- Skill states, plainly ----------
    Running: a ring in the skill's colour runs down round the button, the seconds left big in the middle.
    Waiting for Fury: the icon darkens by what is still needed, and the chip says how much. Ready: lit. */
 #skill-bar .skill.running .sk-ico::after { background: none; }
@@ -4189,7 +4189,7 @@ button.eq-mark { cursor: pointer; }
 
 /* Luminous Souls and Perks */
 :root { --lum: #ffb6c1; --lum-deep: #3a1f2b; }
-.cur.lum, .rw.lum img { filter: hue-rotate(260deg) saturate(1.6) brightness(1.35) drop-shadow(0 0 4px var(--lum)); }
+.cur.lum, .rw.lum img { filter: drop-shadow(0 0 4px var(--lum)); }
 .lum-chip { border-color: var(--lum); color: var(--lum); display: inline-flex; align-items: center; gap: 4px; }
 .perks { display: grid; gap: 10px; }
 .perk-card { border: 1px solid #2a3344; border-radius: 12px; padding: 10px 12px; background: #0e141d; display: grid; gap: 6px; }
@@ -4238,3 +4238,27 @@ button.eq-mark { cursor: pointer; }
 .cp-list .cp-item { min-width: 0; width: min(340px, calc(100vw - 56px)); }
 .eq-source { display: block; margin: 6px 0; }
 .eq-source .ico { width: 14px; height: 14px; vertical-align: -2px; }
+
+/* equipment chest: real gear stands up out of the open chest (back layer, gear, front layer) */
+.cp-chest .cp-front { position: absolute; inset: 0; }
+.cp-spill { position: absolute; inset: 0; pointer-events: none; }
+.cp-spill img { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 1; object-fit: contain; transform: translate(-50%, -50%) rotate(var(--rot)); filter: drop-shadow(0 0 6px #ff6a5a) drop-shadow(0 2px 0 rgba(0, 0, 0, 0.6)); animation: cp-spill 0.6s var(--d) cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+@keyframes cp-spill { from { transform: translate(-50%, 10%) rotate(var(--rot)); opacity: 0; } 30% { opacity: 1; } }
+
+/* ---------- Hero > Stats: the damage meter (where the damage comes from, by source) ---------- */
+.stat-groups > .card:first-child { grid-column: 1 / -1; }
+.dps-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.dps-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 999px; border: 1px solid #2a3647; background: #0f151e; color: #cfd5d6; font: 600 11px var(--font); cursor: pointer; }
+.dps-chip small { color: var(--muted); font-weight: 600; }
+.dps-chip.on { border-color: #e74c3c; background: #2a1517; color: #fff; }
+.dps-chip.on small { color: #ffb3a8; }
+.dps-total { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 8px; }
+.dps-total b { font-size: 20px; color: #fff; }
+.dps-total small { color: var(--muted); font-size: 11px; }
+.dps-row { display: grid; grid-template-columns: 1fr auto 44px; align-items: center; gap: 2px 8px; padding: 4px 0; font-size: 11px; cursor: pointer; }
+.dps-row span { display: flex; align-items: center; gap: 5px; color: #cfd5d6; min-width: 0; }
+.dps-row span .ico { color: #e74c3c; }
+.dps-row b { color: #fff; }
+.dps-row small { color: var(--muted); text-align: right; }
+.dps-bar { grid-column: 1 / -1; height: 4px; border-radius: 3px; background: #1a2230; overflow: hidden; }
+.dps-bar u { display: block; height: 100%; background: linear-gradient(90deg, #e74c3c, #ff9f68); }
