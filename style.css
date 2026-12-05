@@ -3319,7 +3319,8 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
   #skill-bar .sk-text { position: absolute; inset: auto 0 2px 0; align-items: center; pointer-events: none; }
   #skill-bar .sk-text b { display: none; }
   #skill-bar .sk-text small, #skill-bar .skill.locked small { font: 800 9.5px/1 var(--font); color: #fff; text-shadow: 0 1px 2px #000, 0 0 4px #000; text-align: center; }
-  #skill-bar .skill.locked small, #skill-bar .skill.ready small { display: none; }
+  #skill-bar .skill.locked small { display: none; }
+  #skill-bar .skill.ready .sk-text small { color: #ffd36a; } /* ready still says what it costs, in gold */
   #skill-bar .sk-ico, #skill-bar .skill .sk-ico { width: 34px; height: 34px; }
 }
 
