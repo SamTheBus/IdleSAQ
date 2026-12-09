@@ -4380,3 +4380,38 @@ button.eq-mark { cursor: pointer; }
 .sq.wsk { display: grid; place-items: center; color: var(--c); }
 .sq.wsk > svg { width: 62%; height: 62%; position: relative; z-index: 0; }
 @media (max-width: 760px) { .wsk-col { gap: 6px; } }
+
+/* The info card a weapon skill's or a recruit's icon opens beside it */
+#icon-card { position: absolute; z-index: 8; padding: 10px 12px 10px; border-radius: 14px; border: 2px solid var(--outline, #0b0f16); background: linear-gradient(180deg, #1c2533, #121924); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08); color: #e7ecf3; font: 600 12px/1.35 var(--font); display: flex; flex-direction: column; gap: 8px; }
+#icon-card .ic-head { display: flex; align-items: center; gap: 9px; }
+#icon-card .ic-ico { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 18%, #0b1018); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 70%, transparent); }
+#icon-card .ic-ico svg { width: 24px; height: 24px; }
+#icon-card .ic-ico.pic img { width: 34px; height: 34px; object-fit: contain; image-rendering: pixelated; }
+#icon-card .ic-head > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#icon-card .ic-head b { font: 400 15px/1.15 var(--display); letter-spacing: 0.02em; color: #fff; }
+#icon-card .ic-head small { color: var(--c); font-size: 11px; }
+#icon-card .ic-x { flex: none; align-self: flex-start; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.06); color: #9aa6b8; display: grid; place-items: center; }
+#icon-card .ic-x svg { width: 14px; height: 14px; }
+#icon-card .ic-cd { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; font-size: 11px; }
+#icon-card .ic-cd span { color: var(--k); font-weight: 800; }
+#icon-card .ic-cd i { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+#icon-card .ic-cd i b { display: block; height: 100%; background: var(--k); border-radius: 3px; }
+#icon-card .ic-cd small { color: #8e9aab; }
+#icon-card .ic-fx { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+#icon-card .ic-fx li { position: relative; padding-left: 12px; color: #d5dce6; }
+#icon-card .ic-fx li::before { content: ''; position: absolute; left: 2px; top: 0.55em; width: 5px; height: 5px; border-radius: 50%; background: #ffd36e; }
+#icon-card .ic-dmg { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 9px; background: rgba(0, 0, 0, 0.28); }
+#icon-card .ic-dmg span { color: #8e9aab; font-size: 11px; }
+#icon-card .ic-dmg b { font: 400 14px var(--display); color: #fff; }
+#icon-card .ic-dmg b small { font: 600 10px var(--font); color: #8e9aab; margin-left: 1px; }
+#icon-card .ic-dmg em { height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+#icon-card .ic-dmg em i { display: block; height: 100%; background: #ffd36e; border-radius: 3px; }
+#icon-card .ic-dmg strong { font: 400 13px var(--display); color: #ffd36e; min-width: 34px; text-align: right; }
+#icon-card .ic-sub { display: flex; flex-direction: column; gap: 1px; }
+#icon-card .ic-sub b { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--k, #8e9aab); }
+#icon-card .ic-sub span { color: #d5dce6; }
+#icon-card .ic-note { color: #76839a; font-size: 10.5px; }
+#icon-card .ic-open { align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 7px; border-radius: 9px; border: 1.5px solid rgba(201, 163, 90, 0.45); background: rgba(201, 163, 90, 0.12); color: #f5dc9c; font: 400 12.5px var(--display); letter-spacing: 0.03em; }
+#icon-card .ic-open svg { width: 14px; height: 14px; }
+.sq.tip-on { box-shadow: inset 0 0 0 2px #fff, 0 0 12px rgba(255, 255, 255, 0.45), 0 3px 0 rgba(0, 0, 0, 0.5); }
+#icon-card[hidden] { display: none; }
