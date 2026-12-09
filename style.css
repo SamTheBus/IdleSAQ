@@ -2187,6 +2187,11 @@ b, strong { font-weight: 800; }
 .vl-foot span { flex: 1; display: inline-flex; align-items: center; gap: 3px; flex-wrap: wrap; }
 .vl-foot .ico { width: 14px; height: 14px; color: #f2c24f; }
 .vl-foot .btn { margin: 0; }
+.dl-head { display: flex; align-items: center; gap: 8px; }
+.dl-head .vl-time { margin-left: auto; }
+.dl-name { display: flex; align-items: baseline; gap: 10px; margin-top: 2px; }
+.dl-name b { font: 700 17px var(--serif); color: #fde68a; flex: 1; min-width: 0; }
+.dl-count { font: 800 20px var(--serif); color: #e6c8ff; font-variant-numeric: lining-nums tabular-nums; min-width: 4.5ch; text-align: right; }
 .vault-seal .vault-door { display: grid; place-items: center; color: #f2c24f; }
 .vault-seal .vault-door .ico { width: 64px; height: 64px; filter: drop-shadow(0 0 10px rgba(242, 194, 79, 0.45)); }
 .vault-tag { display: inline-flex; align-items: center; gap: 5px; color: #fde68a; }
