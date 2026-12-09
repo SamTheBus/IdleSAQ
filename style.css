@@ -812,7 +812,7 @@ button, .tab, .seg, .subtab, .tile, .tnode { touch-action: manipulation; }
   #battle #log-panel, #battle #log-panel[hidden] { display: block; flex: 1 1 0; min-height: 70px; max-height: none; }
   .foot-btn[data-act=toggleLogs] { display: none; }
 }
-#feed:empty::before { content: "Battle log: bosses, elites and good drops show up here."; color: #555; font-size: 11px; }
+#feed:empty::before { content: "Battle log: bosses and good drops show up here."; color: #555; font-size: 11px; }
 /* ---------- Warband ---------- */
 .wb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .wb-list { display: grid; gap: 6px; margin-top: 8px; }
@@ -4374,3 +4374,9 @@ button.eq-mark { cursor: pointer; }
 .dm-foot { padding: 7px 2px 0; color: #8d97a8; font: 600 11px/1.2 var(--font); }
 .dm-foot b { color: #ffe08a; }
 #control-bar:has(.dps-menu) { z-index: 7; }
+
+/* Weapon skills down the right edge, under Packs: mirrors the recruits on the left */
+.wsk-col { display: flex; flex-direction: column; align-items: center; gap: 7px; margin-top: 6px; }
+.sq.wsk { display: grid; place-items: center; color: var(--c); }
+.sq.wsk > svg { width: 62%; height: 62%; position: relative; z-index: 0; }
+@media (max-width: 760px) { .wsk-col { gap: 6px; } }
