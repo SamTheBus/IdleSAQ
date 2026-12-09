@@ -2132,7 +2132,15 @@ b, strong { font-weight: 800; }
 .vault-keys i { display: grid; color: #4b5563; }
 .vault-keys i.on { color: #f2c24f; filter: drop-shadow(0 0 4px rgba(242, 194, 79, 0.6)); }
 .vault-keys .ico { width: 16px; height: 16px; }
-.vault-keys b { margin-left: 3px; color: #f2c24f; font-size: 12px; line-height: 16px; }
+.vault-keys { --key: #f2c24f; }
+.k-depths { --key: #c39bff; }
+.k-starwell { --key: #8fd0ff; }
+.vault-head .vault-keys .ico { color: var(--key); filter: drop-shadow(0 0 4px color-mix(in srgb, var(--key) 60%, transparent)); }
+.vault-head .vault-keys b { color: var(--key); }
+.key-ico { display: inline-grid; color: #f2c24f; }
+.key-ico.k-depths { color: #c39bff; }
+.key-ico.k-starwell { color: #8fd0ff; }
+.vault-keys b { margin-left: 4px; color: #f2c24f; font-size: 13px; line-height: 16px; font-variant-numeric: tabular-nums; }
 .vault-intro { margin: 2px 0 10px; color: #a8b0bf; font-size: 13px; }
 .vault-intro b { color: #f2c24f; }
 .vault-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
