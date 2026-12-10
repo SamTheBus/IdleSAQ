@@ -4434,3 +4434,23 @@ body.sk-dragging #skill-bar .skill[data-act="cast"] { outline: 2px dashed rgba(2
 .sc-arrow { flex: none; font: 900 20px/1 var(--font); font-style: normal; color: var(--c); opacity: 0.8; }
 .star-card:not(.lit) .sc-v:first-child b { color: #5d6778; }
 @media (max-width: 760px) { #panel .sc-vals { padding: 5px 8px; } #panel .sc-v b { font-size: 15px; } }
+
+/* New record: the first stage past the all-time best in a run, over the fight (taps go through) */
+.record-pop { position: fixed; z-index: 8500; width: 0; height: 0; pointer-events: none; }
+.rp-rays { position: absolute; left: 0; top: 0; width: 0; height: 0; animation: rp-spin 3.4s linear both; }
+.rp-rays i { position: absolute; left: -3px; top: -150px; width: 6px; height: 150px; transform-origin: 50% 150px; transform: rotate(var(--r)); background: linear-gradient(0deg, rgba(255, 214, 107, 0), rgba(255, 214, 107, 0.55) 55%, rgba(255, 214, 107, 0)); border-radius: 3px; animation: rp-ray 3.4s ease-out both; }
+.rp-bit { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 2px; background: #ffd66b; box-shadow: 0 0 6px #ffb52e; animation: rp-bit 1.3s cubic-bezier(0.2, 0.7, 0.3, 1) var(--d) both; }
+.rp-bit:nth-child(3n) { background: #fff3c4; width: 5px; height: 5px; }
+.rp-bit:nth-child(4n) { background: #ff9d3a; }
+.rp-card { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 22px 11px; border-radius: 14px; white-space: nowrap; text-align: center;
+  background: linear-gradient(180deg, rgba(40, 28, 8, 0.94), rgba(18, 12, 4, 0.94)); border: 1.5px solid #ffd66b; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 28px rgba(255, 190, 70, 0.55), 0 10px 24px rgba(0, 0, 0, 0.5);
+  animation: rp-card 3.4s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.rp-card small { font: 900 10px var(--font); letter-spacing: 0.22em; text-transform: uppercase; color: #ffd66b; }
+.rp-card b { font: 400 30px/1 var(--display, var(--serif)); color: #fff6dc; text-shadow: 0 2px 0 #7a4a08, 0 0 14px rgba(255, 200, 80, 0.7); }
+.rp-card span { font: 700 11px var(--font); color: #d8c08a; }
+@keyframes rp-card { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } 20% { transform: translate(-50%, -50%) scale(1); } 82% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -62%) scale(0.96); } }
+@keyframes rp-ray { 0% { opacity: 0; } 15% { opacity: 1; } 70% { opacity: 0.6; } 100% { opacity: 0; } }
+@keyframes rp-spin { from { transform: rotate(0deg); } to { transform: rotate(40deg); } }
+@keyframes rp-bit { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.4) rotate(160deg); } }
+@media (prefers-reduced-motion: reduce) { .rp-rays, .rp-bit { display: none; } .rp-card { animation: rp-fade 3.4s both; } }
+@keyframes rp-fade { 0%, 100% { opacity: 0; } 10%, 85% { opacity: 1; } }
