@@ -4435,22 +4435,77 @@ body.sk-dragging #skill-bar .skill[data-act="cast"] { outline: 2px dashed rgba(2
 .star-card:not(.lit) .sc-v:first-child b { color: #5d6778; }
 @media (max-width: 760px) { #panel .sc-vals { padding: 5px 8px; } #panel .sc-v b { font-size: 15px; } }
 
-/* New record: the first stage past the all-time best in a run, over the fight (taps go through) */
+/* New record: a gold ribbon (the gold buttons' look) swings in with the stage on a medallion (the
+   stage dial's look), holds, and swings off. Taps go through. */
 .record-pop { position: fixed; z-index: 8500; width: 0; height: 0; pointer-events: none; }
-.rp-rays { position: absolute; left: 0; top: 0; width: 0; height: 0; animation: rp-spin 3.4s linear both; }
-.rp-rays i { position: absolute; left: -3px; top: -150px; width: 6px; height: 150px; transform-origin: 50% 150px; transform: rotate(var(--r)); background: linear-gradient(0deg, rgba(255, 214, 107, 0), rgba(255, 214, 107, 0.55) 55%, rgba(255, 214, 107, 0)); border-radius: 3px; animation: rp-ray 3.4s ease-out both; }
-.rp-bit { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 2px; background: #ffd66b; box-shadow: 0 0 6px #ffb52e; animation: rp-bit 1.3s cubic-bezier(0.2, 0.7, 0.3, 1) var(--d) both; }
-.rp-bit:nth-child(3n) { background: #fff3c4; width: 5px; height: 5px; }
-.rp-bit:nth-child(4n) { background: #ff9d3a; }
-.rp-card { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 22px 11px; border-radius: 14px; white-space: nowrap; text-align: center;
-  background: linear-gradient(180deg, rgba(40, 28, 8, 0.94), rgba(18, 12, 4, 0.94)); border: 1.5px solid #ffd66b; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 28px rgba(255, 190, 70, 0.55), 0 10px 24px rgba(0, 0, 0, 0.5);
-  animation: rp-card 3.4s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
-.rp-card small { font: 900 10px var(--font); letter-spacing: 0.22em; text-transform: uppercase; color: #ffd66b; }
-.rp-card b { font: 400 30px/1 var(--display, var(--serif)); color: #fff6dc; text-shadow: 0 2px 0 #7a4a08, 0 0 14px rgba(255, 200, 80, 0.7); }
-.rp-card span { font: 700 11px var(--font); color: #d8c08a; }
-@keyframes rp-card { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } 20% { transform: translate(-50%, -50%) scale(1); } 82% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -62%) scale(0.96); } }
-@keyframes rp-ray { 0% { opacity: 0; } 15% { opacity: 1; } 70% { opacity: 0.6; } 100% { opacity: 0; } }
-@keyframes rp-spin { from { transform: rotate(0deg); } to { transform: rotate(40deg); } }
-@keyframes rp-bit { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.4) rotate(160deg); } }
-@media (prefers-reduced-motion: reduce) { .rp-rays, .rp-bit { display: none; } .rp-card { animation: rp-fade 3.4s both; } }
+.rp-wrap { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; animation: rp-swing 3.3s cubic-bezier(0.3, 1.25, 0.5, 1) both; }
+.rp-medal { position: relative; z-index: 2; display: grid; place-items: center; align-content: center; width: 58px; height: 58px; margin-bottom: -14px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 28%, #33405a, #121924 78%); border: 3px solid #f2c55c;
+  box-shadow: 0 0 0 2px var(--outline), inset 0 3px 0 rgba(255, 255, 255, 0.12), 0 4px 0 rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 200, 80, 0.45);
+  animation: rp-pop 3.3s both; }
+.rp-medal small { font: 800 7.5px/1 var(--font); letter-spacing: 0.16em; text-transform: uppercase; color: #f2c55c; margin-bottom: 1px; }
+.rp-medal b { font: 400 21px/1 var(--display); color: #fff; text-shadow: 0 2px 0 #000; font-variant-numeric: lining-nums; }
+.rp-ribbon { position: relative; display: block; }
+.rp-face { position: relative; z-index: 1; display: block; overflow: hidden; padding: 16px 30px 7px; border-radius: 8px; white-space: nowrap;
+  font: 400 26px/1 var(--display); letter-spacing: 0.05em; text-transform: uppercase; color: #fffaf0;
+  text-shadow: 0 2px 0 #7a4300, 0 0 1px #7a4300, 0 0 1px #7a4300, 0 0 1px #7a4300;
+  background: linear-gradient(180deg, #ffe7a0 0%, #fbc54a 44%, #eda424 56%, #d8890f 100%); border: 2px solid #4a2a00;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), inset 0 -3px 0 rgba(140, 70, 0, 0.45), 0 3px 0 #3a2100, 0 8px 18px rgba(0, 0, 0, 0.45); }
+/* a glint sweeps the ribbon once it lands */
+.rp-face::after { content: ''; position: absolute; top: -10px; bottom: -10px; left: -40%; width: 26%; transform: skewX(-22deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent); animation: rp-glint 3.3s ease-out both; }
+/* the folded ends behind it, notched like a ribbon's */
+.rp-tail { position: absolute; top: 9px; width: 34px; height: 100%; background: linear-gradient(180deg, #e4a12c, #a8650a); border: 2px solid #4a2a00; box-sizing: border-box; }
+.rp-tail.l { left: -24px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 34% 50%); }
+.rp-tail.r { right: -24px; clip-path: polygon(0 0, 100% 0, 66% 50%, 100% 100%, 0 100%); }
+.rp-was { margin-top: 9px; padding: 2px 9px; border-radius: 999px; font: 800 10.5px var(--font); letter-spacing: 0.04em; color: #ffe3a3; background: rgba(8, 12, 18, 0.72); box-shadow: 0 0 0 1px rgba(242, 197, 92, 0.35); animation: rp-was 3.3s both; }
+@keyframes rp-swing {
+  0% { opacity: 0; transform: translate(calc(-50% - 70vw), -50%) rotate(-8deg); }
+  14% { opacity: 1; transform: translate(-50%, -50%) rotate(2deg); }
+  20% { transform: translate(-50%, -50%) rotate(0deg); }
+  84% { opacity: 1; transform: translate(-50%, -50%) rotate(0deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + 70vw), -50%) rotate(6deg); }
+}
+@keyframes rp-pop { 0%, 12% { transform: scale(0); } 22% { transform: scale(1.18); } 28%, 100% { transform: scale(1); } }
+@keyframes rp-was { 0%, 20% { opacity: 0; transform: translateY(-6px); } 30%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes rp-glint { 0%, 24% { left: -40%; } 44%, 100% { left: 125%; } }
+@media (prefers-reduced-motion: reduce) { .rp-wrap, .rp-medal, .rp-was { animation: rp-fade 3.3s both; } .rp-wrap { transform: translate(-50%, -50%); } .rp-face::after { display: none; } }
 @keyframes rp-fade { 0%, 100% { opacity: 0; } 10%, 85% { opacity: 1; } }
+
+/* Ascend, compact: the payout and the button on one row, the marks in a line under it */
+#panel .altar.alt-c { display: block; padding: 10px 12px 9px; margin-bottom: 12px; border-radius: 14px; text-align: left; }
+.alt-row { display: flex; align-items: center; gap: 10px; }
+.alt-c img.cur.altar-star { flex: none; width: 34px; height: 34px; margin: 0; }
+.alt-pay { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+#panel .alt-c .altar-num { display: block; font-size: 24px; line-height: 1; }
+.alt-pay small { font-size: 11.5px; color: #c4b5d9; }
+.alt-wait { font: 400 15px/1 var(--display); color: #f3e8ff; font-variant-numeric: lining-nums; }
+.alt-pay .altar-meter { display: block; width: 100%; max-width: 180px; }
+.alt-row > .btn { flex: none; min-width: 110px; min-height: 44px; margin: 0; font-size: 16px; }
+.alt-facts { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(168, 85, 247, 0.22); font-size: 11.5px; color: #a99bc0; }
+.alt-facts b { color: #fde68a; font-variant-numeric: lining-nums; }
+.alt-c .confirm-row { margin-top: 8px; }
+
+/* Skill point stages (every 50, not beaten yet): a purple mark on the dial, like the gear chest's gold one */
+.sw-side.sp { position: relative; border-color: #9b6bff; color: #e6d9ff; box-shadow: inset 0 0 0 1px rgba(170, 130, 255, 0.55), 0 0 7px rgba(150, 100, 255, 0.5), 0 2px 0 rgba(0, 0, 0, 0.45); }
+.sw-side.sp::before { content: ''; position: absolute; left: -3px; bottom: -3px; width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(180deg, #d4bfff, #8b5cf6); box-shadow: 0 0 0 1.5px var(--outline); }
+.sw-sp { position: absolute; z-index: 1; left: -7px; bottom: -5px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-style: normal; color: #fff;
+  background: linear-gradient(180deg, #b794ff, #7c3aed); box-shadow: 0 0 0 1.5px var(--outline), 0 3px 0 rgba(0, 0, 0, 0.4), 0 0 8px rgba(150, 100, 255, 0.6); animation: sw-gear 1.6s ease-in-out infinite; }
+.sw-sp .ico { width: 13px; height: 13px; stroke-width: 2.3; }
+@media (prefers-reduced-motion: reduce) { .sw-sp { animation: none; } }
+
+/* +1 skill point: a plate drops out from under the stage dial, holds and tucks back up (taps go through) */
+.sp-pop { position: fixed; z-index: 8600; width: 0; height: 0; pointer-events: none; }
+.spp-plate { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; padding: 5px 13px 5px 5px; border-radius: 999px; white-space: nowrap;
+  background: linear-gradient(180deg, #2c1f4a, #160f2a); border: 2px solid var(--outline); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(170, 130, 255, 0.45), 0 3px 0 rgba(0, 0, 0, 0.45), 0 0 16px rgba(140, 90, 255, 0.4);
+  transform-origin: 50% 0; animation: spp-drop 2.9s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+.spp-ico { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; background: linear-gradient(180deg, #c4a6ff, #7c3aed); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.45), 0 0 0 1.5px var(--outline); }
+.spp-ico .ico { width: 16px; height: 16px; stroke-width: 2.3; }
+.spp-text { display: flex; flex-direction: column; line-height: 1.05; }
+.spp-text b { font: 400 15px var(--display); letter-spacing: 0.03em; color: #f1e8ff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6); }
+.spp-text small { font: 800 10px var(--font); color: #b9a6dd; }
+/* a shine crosses the icon as it lands */
+.spp-ico { position: relative; overflow: hidden; }
+.spp-ico::after { content: ''; position: absolute; top: -4px; bottom: -4px; left: -60%; width: 40%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent); animation: spp-shine 2.9s ease-out both; }
+@keyframes spp-drop { 0% { opacity: 0; transform: translate(-50%, -14px) scale(0.6); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1.06); } 18% { transform: translate(-50%, 0) scale(1); } 84% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; transform: translate(-50%, -12px) scale(0.92); } }
+@keyframes spp-shine { 0%, 16% { left: -60%; } 34%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .spp-plate { animation: rp-fade 2.9s both; transform: translateX(-50%); } .spp-ico::after { display: none; } }
