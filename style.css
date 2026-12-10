@@ -4422,3 +4422,15 @@ button.eq-mark { cursor: pointer; }
 .sk-ghost { position: fixed; z-index: 9999; margin: 0; pointer-events: none; opacity: 0.92; transform: scale(1.08); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55); }
 body.sk-dragging #skill-bar .skill[data-act="cast"] { outline: 2px dashed rgba(255, 255, 255, 0.28); outline-offset: -3px; }
 #skill-bar .skill.sk-over { outline: 2px solid #ffd75a; outline-offset: -3px; }
+
+/* Relic cards: the effect now and after the next purchase, side by side */
+.sc-vals { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.3); border: 1px solid color-mix(in srgb, var(--c) 28%, #222c3a); }
+.sc-v { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.sc-v small { font: 800 9px var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: #7d8799; }
+.sc-v b { font: 800 17px/1.1 var(--font); color: var(--parch); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-v.up, .sc-v.max { align-items: flex-end; text-align: right; }
+.sc-v.up b { color: #6ee7a0; }
+.sc-v.max small { color: var(--c); font-size: 10px; }
+.sc-arrow { flex: none; font: 900 20px/1 var(--font); font-style: normal; color: var(--c); opacity: 0.8; }
+.star-card:not(.lit) .sc-v:first-child b { color: #5d6778; }
+@media (max-width: 760px) { #panel .sc-vals { padding: 5px 8px; } #panel .sc-v b { font-size: 15px; } }
