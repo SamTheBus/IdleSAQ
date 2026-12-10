@@ -4416,3 +4416,9 @@ button.eq-mark { cursor: pointer; }
 #icon-card .ic-open svg { width: 14px; height: 14px; }
 .sq.tip-on { box-shadow: inset 0 0 0 2px #fff, 0 0 12px rgba(255, 255, 255, 0.45), 0 3px 0 rgba(0, 0, 0, 0.5); }
 #icon-card[hidden] { display: none; }
+
+/* Skill bar: hold a skill and drag it onto another to swap them */
+#skill-bar .skill { touch-action: none; }
+.sk-ghost { position: fixed; z-index: 9999; margin: 0; pointer-events: none; opacity: 0.92; transform: scale(1.08); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55); }
+body.sk-dragging #skill-bar .skill[data-act="cast"] { outline: 2px dashed rgba(255, 255, 255, 0.28); outline-offset: -3px; }
+#skill-bar .skill.sk-over { outline: 2px solid #ffd75a; outline-offset: -3px; }
