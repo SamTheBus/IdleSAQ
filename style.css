@@ -3859,6 +3859,8 @@ button.lb-row:active { transform: scale(0.99); }
 .ca-road span { padding: 3px 10px; border-radius: 999px; background: rgba(11, 16, 23, 0.8); border: 2px solid var(--outline, #000); }
 .ca-gain { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 8px 16px; border-radius: 14px; font: 400 24px var(--display); color: #fff; background: linear-gradient(180deg, rgba(120, 80, 200, 0.85), rgba(60, 30, 110, 0.85)); border: 2px solid var(--outline, #000); box-shadow: 0 0 22px rgba(167, 139, 250, 0.6), 0 4px 0 rgba(0, 0, 0, 0.5); animation: ca-pop 0.5s 1.6s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
 .ca-gain img { width: 26px; height: 26px; }
+.ca-sp { font-size: 20px; background: linear-gradient(180deg, rgba(120, 70, 200, 0.55), rgba(60, 30, 110, 0.55)); }
+.ca-sp .ico { width: 22px; height: 22px; }
 @keyframes ca-twinkle { to { opacity: 0.35; } }
 @keyframes ca-pillar { 0% { transform: translateX(-50%) scaleX(0.05) scaleY(0); opacity: 0; } 18% { transform: translateX(-50%) scaleX(0.25) scaleY(1); opacity: 1; } 40% { transform: translateX(-50%) scaleX(1.6) scaleY(1); opacity: 0.95; } 100% { transform: translateX(-50%) scaleX(2.4) scaleY(1); opacity: 0.25; } }
 @keyframes ca-ring { 0% { opacity: 0.95; transform: scale(0.3); } 100% { opacity: 0; transform: scale(14); } }
