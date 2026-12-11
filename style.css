@@ -4545,3 +4545,6 @@ body.sk-dragging #skill-bar .skill[data-act="cast"] { outline: 2px dashed rgba(2
 .hud-modes .surge-badge::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #4a1626, #1c0810); }
 .hud-modes .surge-badge b { position: relative; font: 800 12px/1 var(--font); color: #ffd3dc; text-shadow: 0 1px 2px #000; }
 .hud-modes .surge-badge + small { color: #ffb3c2; }
+
+/* a gear type with a new piece in the bag */
+.eq-kind.alert::after { content: ''; position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 6px #ef4444; }
