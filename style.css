@@ -4513,3 +4513,18 @@ body.sk-dragging #skill-bar .skill[data-act="cast"] { outline: 2px dashed rgba(2
 @keyframes spp-drop { 0% { opacity: 0; transform: translate(-50%, -14px) scale(0.6); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1.06); } 18% { transform: translate(-50%, 0) scale(1); } 84% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; transform: translate(-50%, -12px) scale(0.92); } }
 @keyframes spp-shine { 0%, 16% { left: -60%; } 34%, 100% { left: 130%; } }
 @media (prefers-reduced-motion: reduce) { .spp-plate { animation: rp-fade 2.9s both; transform: translateX(-50%); } .spp-ico::after { display: none; } }
+
+/* the wardrobe: looks found for this kind of gear (panels/hero.js wardrobeRow) */
+.wd { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.wd-head { display: flex; align-items: baseline; gap: 8px; padding: 0 2px; }
+.wd-head b { font: 700 14px var(--serif); color: var(--parch, #e9e1cd); }
+.wd-head small { font: 600 11px var(--font); color: #7d889b; }
+.wd-row { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; }
+.wd-tile { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 10px; padding: 0; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--r) 28%, transparent), rgba(0, 0, 0, 0.35)); border: 2px solid color-mix(in srgb, var(--r) 45%, #1c2533); cursor: pointer; }
+.wd-tile img { width: 36px; height: 36px; image-rendering: auto; }
+.wd-tile .ico { width: 22px; height: 22px; color: #6f7a8c; }
+.wd-tile.on { border-color: #f3d27a; box-shadow: 0 0 0 2px rgba(243, 210, 122, 0.35); }
+.wd-tile { position: relative; }
+.wd-tile.open { border-style: dashed; }
+.wd-n { position: absolute; right: -3px; bottom: -3px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px; background: #1c2533; border: 1px solid #4a5568; font: 700 10px/13px var(--font); font-style: normal; color: #e9e1cd; }
+.wd-more { padding: 6px; border-radius: 10px; background: rgba(0, 0, 0, 0.25); }
