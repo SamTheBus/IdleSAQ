@@ -4539,3 +4539,9 @@ body.sk-dragging #skill-bar .skill[data-act="cast"] { outline: 2px dashed rgba(2
 .wd-bar.open { border-style: solid; border-radius: 12px 12px 0 0; }
 .wd-box { margin-top: -6px; padding: 10px 10px 8px; border: 1px solid #5b4f7a; border-top: none; border-radius: 0 0 12px 12px; background: rgba(122, 92, 180, 0.08); display: flex; flex-direction: column; gap: 6px; }
 .wd-note { font: 600 11px var(--font); color: #8f86a8; }
+
+/* a balloon's power surge, counting down at the top of the right-hand column */
+.hud-modes .surge-badge { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: conic-gradient(#ff6b8a calc(var(--p) * 360deg), rgba(255, 107, 138, 0.18) 0); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 107, 138, 0.45); }
+.hud-modes .surge-badge::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #4a1626, #1c0810); }
+.hud-modes .surge-badge b { position: relative; font: 800 12px/1 var(--font); color: #ffd3dc; text-shadow: 0 1px 2px #000; }
+.hud-modes .surge-badge + small { color: #ffb3c2; }
