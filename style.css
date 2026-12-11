@@ -4520,7 +4520,7 @@ body.sk-dragging #skill-bar .skill[data-act="cast"] { outline: 2px dashed rgba(2
 .wd-head b { font: 700 14px var(--serif); color: var(--parch, #e9e1cd); }
 .wd-head small { font: 600 11px var(--font); color: #7d889b; }
 .wd-row { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; }
-.wd-tile { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 10px; padding: 0; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--r) 28%, transparent), rgba(0, 0, 0, 0.35)); border: 2px solid color-mix(in srgb, var(--r) 45%, #1c2533); cursor: pointer; }
+.wd-tile { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; padding: 0; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--r) 28%, transparent), rgba(0, 0, 0, 0.35)); border: 2px solid color-mix(in srgb, var(--r) 45%, #1c2533); cursor: pointer; }
 .wd-tile img { width: 36px; height: 36px; image-rendering: auto; }
 .wd-tile .ico { width: 22px; height: 22px; color: #6f7a8c; }
 .wd-tile.on { border-color: #f3d27a; box-shadow: 0 0 0 2px rgba(243, 210, 122, 0.35); }
@@ -4528,3 +4528,14 @@ body.sk-dragging #skill-bar .skill[data-act="cast"] { outline: 2px dashed rgba(2
 .wd-tile.open { border-style: dashed; }
 .wd-n { position: absolute; right: -3px; bottom: -3px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px; background: #1c2533; border: 1px solid #4a5568; font: 700 10px/13px var(--font); font-style: normal; color: #e9e1cd; }
 .wd-more { padding: 6px; border-radius: 10px; background: rgba(0, 0, 0, 0.25); }
+.wd-bar { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; border-radius: 12px; border: 1px dashed #5b4f7a; background: linear-gradient(90deg, rgba(122, 92, 180, 0.16), rgba(122, 92, 180, 0.04)); color: #e9e1cd; text-align: left; cursor: pointer; }
+.wd-bar > .ico { width: 20px; height: 20px; color: #b9a2ea; flex: none; }
+.wd-bar span { flex: 1; display: flex; flex-direction: column; font: 700 14px var(--serif); }
+.wd-bar small { font: 600 11px var(--font); color: #8f86a8; }
+.wd-face { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, 0.3); border: 1px solid #5b4f7a; font-style: normal; }
+.wd-face img { width: 28px; height: 28px; }
+.wd-face .ico { width: 18px; height: 18px; color: #6f7a8c; }
+.wd-chev { color: #b9a2ea; font-size: 12px; }
+.wd-bar.open { border-style: solid; border-radius: 12px 12px 0 0; }
+.wd-box { margin-top: -6px; padding: 10px 10px 8px; border: 1px solid #5b4f7a; border-top: none; border-radius: 0 0 12px 12px; background: rgba(122, 92, 180, 0.08); display: flex; flex-direction: column; gap: 6px; }
+.wd-note { font: 600 11px var(--font); color: #8f86a8; }
