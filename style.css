@@ -2884,7 +2884,7 @@ button[data-act] { -webkit-user-select: none; user-select: none; -webkit-touch-c
 /* bigger picture tiles so the art reads */
 .qc-ico { width: 50px; height: 50px; border-radius: 13px; background: radial-gradient(circle at 50% 35%, #2c3748, #10161f 80%); }
 .qc-ico img { width: 40px; height: 40px; }
-.qc-ico.art-creature img, .qc-ico.art-elite img, .qc-ico.art-recruit img { width: 46px; height: 46px; }
+.qc-ico.art-creature img, .qc-ico.art-elite img, .qc-ico.art-recruit img, .qc-ico.art-rares img { width: 46px; height: 46px; }
 .qc-ico.art-item img { width: 44px; height: 44px; }
 .qc-more { padding-left: 73px; }
 @media (max-width: 480px) {
@@ -2941,6 +2941,10 @@ button[data-act] { -webkit-user-select: none; user-select: none; -webkit-touch-c
 
 /* reward tiles: art on a dark plate, the amount on a ribbon */
 .rw { position: relative; display: grid; justify-items: center; width: 54px; padding: 6px 0 0; border-radius: 11px; background: radial-gradient(circle at 50% 35%, #2b3647, #121923 75%); box-shadow: 0 0 0 2px #0b1015, inset 0 0 0 1px #33415a, inset 0 2px 0 rgba(255, 255, 255, 0.08); }
+.rw[data-act], .tease[data-act] { cursor: pointer; }
+.rw.picked, .tease.picked { box-shadow: 0 0 0 2px #fff, 0 0 10px rgba(255, 255, 255, 0.35); }
+.rw-note { flex-basis: 100%; margin: 2px 0 0; padding: 7px 10px; border-radius: 9px; background: rgba(0, 0, 0, 0.4); color: #e8eef7; font-size: 12.5px; line-height: 1.35; text-transform: none; letter-spacing: 0; animation: rw-note 0.2s ease; }
+@keyframes rw-note { from { opacity: 0; } }
 .rw img { width: 30px; height: 30px; object-fit: contain; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45)); }
 .rw.pack svg { width: 30px; height: 30px; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.45)); }
 .rw b { margin-top: 3px; width: 100%; padding: 3px 0 4px; border-radius: 0 0 10px 10px; text-align: center; font: 400 11.5px/1 var(--display); letter-spacing: 0.02em; color: #fff; text-shadow: 0 1px 0 #000; background: rgba(0, 0, 0, 0.45); }
@@ -3063,6 +3067,9 @@ button[data-act] { -webkit-user-select: none; user-select: none; -webkit-touch-c
 .qc-ico { position: relative; }
 .qc-ico.art-vault, .qc-ico.art-sigil { overflow: hidden; }
 .qc-ico.art-vault img { width: 46px; height: 46px; }
+.qc-ico.art-depths { overflow: hidden; }
+.qc-ico.art-depths img { width: 46px; height: 46px; object-fit: contain; border-radius: 10px; filter: none; }
+.qc-ico.art-rares,
 .qc-ico.art-rarity { background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--rc) 45%, #1a2230), #10161f 78%); box-shadow: 0 0 0 2px #0b1015, inset 0 0 0 2px var(--rc), 0 0 10px color-mix(in srgb, var(--rc) 45%, transparent); }
 .qc-ico.art-tierup::after { content: ''; position: absolute; right: -3px; bottom: -3px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #0b1015;
   background: #5fd36e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 4 L16 11 H12 V16 H8 V11 H4 Z' fill='%23fff' stroke='%23123a18' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
