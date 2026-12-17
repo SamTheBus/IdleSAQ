@@ -111,16 +111,11 @@ b { font-weight: 700; }
 .hud-panel b { font: bold 14px Consolas, 'Courier New', monospace; }
 .hud-panel small { font-size: 9px; letter-spacing: 1px; color: var(--muted); }
 .hud-ico { font-size: 16px; }
-.hud-panel.hp { color: var(--red); border-color: rgba(255, 118, 117, 0.25); }
-.hud-panel.hp .hud-ico { color: #ff4d4d; text-shadow: 0 0 8px #ff4d4d; }
-.hud-panel.hp[data-level='mid'] b { color: #fdcb6e; }
-.hud-panel.hp[data-level='low'] { animation: hurt 0.9s ease-in-out infinite; }
 .hud-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #2a0d0d; }
 .hud-bar > i { display: block; height: 100%; background: linear-gradient(90deg, #d63031, #ff7675); transition: width 0.2s; }
 .hud-panel.gold { color: var(--gold); border-color: rgba(255, 215, 0, 0.22); text-align: right; flex-direction: row-reverse; }
 .hud-panel.gold > div { align-items: flex-end; }
 .hud-panel.gold .hud-ico { color: var(--gold); text-shadow: 0 0 8px rgba(255, 215, 0, 0.7); }
-@keyframes hurt { 50% { box-shadow: inset 0 0 14px rgba(255, 60, 60, 0.45); } }
 
 #scene { display: block; width: 100%; aspect-ratio: 70 / 34; cursor: pointer; touch-action: manipulation; }
 
@@ -502,8 +497,7 @@ textarea { width: 100%; margin-top: 8px; background: #0f172a; color: var(--text)
 /* SVG icons in place of symbols (no emoji anywhere in the game) */
 .hud-ico { display: grid; place-items: center; }
 .hud-ico .ico { width: 18px; height: 18px; }
-.hud-panel.hp .hud-ico, .hud-panel.gold .hud-ico { text-shadow: none; filter: drop-shadow(0 0 4px currentColor); }
-.hud-panel.hp .hud-ico .ico { fill: currentColor; fill-opacity: 0.35; }
+.hud-panel.gold .hud-ico { text-shadow: none; filter: drop-shadow(0 0 4px currentColor); }
 #btn-menu-hub { display: inline-flex; align-items: center; gap: 5px; }
 .tab em .ico { width: 10px; height: 10px; color: #94a3b8; }
 .foot-btn { display: inline-flex; align-items: center; gap: 6px; }
@@ -925,17 +919,8 @@ body, #panel-scroll { background: radial-gradient(120% 60% at 50% 0%, #141c28, v
 .plate-bar > i.chip-bar { background: rgba(255, 238, 200, 0.55); transition: none; }
 .plate-bar > i:not(.chip-bar) { background: linear-gradient(180deg, #ff8a7a, #d63a2f 55%, #9c2219); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35); }
 .plate-bar > b { position: relative; display: block; text-align: center; font: 800 10.5px/14px var(--font); color: #fff; text-shadow: 0 1px 2px #000, 0 0 3px #000; font-variant-numeric: tabular-nums; }
-.hero-plate .plate-bar > i:not(.chip-bar) { background: linear-gradient(180deg, #7ee08a, #2f9e47 55%, #1d6b2e); }
-.hero-plate[data-level='mid'] .plate-bar > i:not(.chip-bar) { background: linear-gradient(180deg, #ffd27a, #d9962c 55%, #9c6516); }
-.hero-plate[data-level='low'] .plate-bar > i:not(.chip-bar) { background: linear-gradient(180deg, #ff8a7a, #d63a2f 55%, #9c2219); }
-.hero-plate[data-level='low'] .plate-bar { animation: plate-hurt 0.9s ease-in-out infinite; }
-@keyframes plate-hurt { 50% { box-shadow: 0 0 10px rgba(255, 80, 60, 0.8); } }
 .plate-tags { display: flex; gap: 4px; }
 .ptag { font: 800 9px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 6px; border-radius: 5px; background: rgba(6, 9, 14, 0.75); }
-.ptag.poison { color: #a7f07a; }
-.ptag.burn { color: #ff9a5a; }
-.ptag.slow { color: #e8c874; }
-.ptag.root { color: #9fd38a; }
 .foe-plate { align-items: stretch; }
 .foe-name { display: flex; justify-content: flex-end; align-items: center; gap: 6px; min-width: 0; }
 .foe-name b { font: 700 13px/1.1 var(--serif); color: #fbf1da; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0, 0, 0, 0.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1939,9 +1924,6 @@ b, strong { font-weight: 800; }
 .plate-bar::after { inset: 2px 6px auto 6px; height: 38%; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.05)); }
 .plate-bar > i { border-radius: 999px; }
 .plate-bar > i.chip-bar { background: rgba(255, 255, 255, 0.85); }
-.hero-plate .plate-bar > i:not(.chip-bar) { background: linear-gradient(180deg, #a6f27e 0%, #55c63c 48%, #2f9a26 100%); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2); }
-.hero-plate[data-level='mid'] .plate-bar > i:not(.chip-bar) { background: linear-gradient(180deg, #ffe08a 0%, #f2a82c 48%, #c97a10 100%); }
-.hero-plate[data-level='low'] .plate-bar > i:not(.chip-bar) { background: linear-gradient(180deg, #ff9a7a 0%, #e8432f 48%, #b8261a 100%); }
 .foe-plate .plate-bar > i:not(.chip-bar) { background: linear-gradient(180deg, #ff9a7a 0%, #e8432f 48%, #a8231a 100%); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2); }
 .plate-bar > b, .foe-plate .plate-bar > b {
   z-index: 1; padding: 0; text-align: center; font: 400 13px/16px var(--display); letter-spacing: 0.04em; color: #fff;
@@ -2023,7 +2005,7 @@ b, strong { font-weight: 800; }
 .plate-name b { font-size: 14px; text-shadow: 0 2px 0 #000; }
 .plate-wb { padding-left: 0; margin-top: 0; }
 
-.plate-bar, .hero-plate .plate-bar, .foe-plate .plate-bar {
+.plate-bar, .foe-plate .plate-bar {
   height: 16px; border-radius: 5px; border: 2px solid #000;
   background: #1a0f0d; box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.5);
   animation: none;
@@ -2034,10 +2016,6 @@ b, strong { font-weight: 800; }
 }
 .plate-bar > i { border-radius: 2px; }
 .plate-bar > i.chip-bar { background: #fff3d6; opacity: 0.9; }
-.hero-plate .plate-bar > i:not(.chip-bar) { background: #4fd14a; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.2), inset 0 1.5px 0 rgba(255, 255, 255, 0.4); }
-.hero-plate[data-level='mid'] .plate-bar > i:not(.chip-bar) { background: #f2b232; }
-.hero-plate[data-level='low'] .plate-bar > i:not(.chip-bar) { background: #ee4b36; }
-.hero-plate[data-level='low'] .plate-main { animation: plate-hurt 0.9s ease-in-out infinite; }
 .foe-plate .plate-bar > i:not(.chip-bar) { background: #ee4b36; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.22), inset 0 1.5px 0 rgba(255, 255, 255, 0.4); }
 .plate-bar > b, .foe-plate .plate-bar > b { font-size: 12px; line-height: 12px; }
 @media (orientation: portrait) and (max-width: 600px) {
@@ -2672,18 +2650,6 @@ button[data-act] { -webkit-user-select: none; user-select: none; -webkit-touch-c
 .hero-plate .plate-main { margin-left: 0; padding: 6px 10px 7px 10px; gap: 4px; }
 .hero-plate .plate-name { height: 15px; padding-left: 2px; }
 .hero-plate .plate-name b { font-size: 13.5px; }
-.plate-hp { position: relative; display: flex; align-items: center; }
-.plate-hp .plate-bar { flex: 1; min-width: 0; height: 17px; }
-.plate-hp .plate-bar > b { padding-left: 14px; font-size: 10.5px; line-height: 13px; }
-.hp-heart {
-  position: relative; z-index: 2; flex: none; width: 24px; height: 24px; margin-right: -10px; border-radius: 50%;
-  display: grid; place-items: center; color: #ff5a4a;
-  background: radial-gradient(circle at 50% 30%, #3a2730, #140c10 78%); border: 2px solid var(--outline);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 120, 100, 0.45), 0 2px 0 rgba(0, 0, 0, 0.5);
-}
-.hp-heart .ico { width: 13px; height: 13px; fill: currentColor; stroke: none; filter: drop-shadow(0 0 3px rgba(255, 80, 60, 0.6)); }
-.hero-plate[data-level='low'] .hp-heart { animation: heart-beat 0.9s ease-in-out infinite; }
-@keyframes heart-beat { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.18); } }
 
 /* =====================================================================================
    Hero health, take three: no box and no tick lines. A round heart badge (the stage wheel's
@@ -2694,35 +2660,9 @@ button[data-act] { -webkit-user-select: none; user-select: none; -webkit-touch-c
   display: grid; grid-template-columns: 38px minmax(0, 1fr); grid-template-rows: auto auto auto; row-gap: 3px; align-items: center;
   margin: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; animation: none;
 }
-.hero-plate[data-level='low'] .plate-main { animation: none; }
-.hero-plate .hp-heart {
-  grid-column: 1; grid-row: 1 / span 2; align-self: end; z-index: 2; width: 38px; height: 38px; margin: 0 -14px 0 0; border-radius: 50%;
-  display: grid; place-items: center; color: #ff5a4a;
-  background: radial-gradient(circle at 50% 30%, #44303a, #160d11 78%);
-  border: 0; box-shadow: 0 0 0 2.5px var(--outline), inset 0 0 0 2px #e25b4b, inset 0 3px 0 rgba(255, 255, 255, 0.16), 0 3px 0 rgba(0, 0, 0, 0.5);
-}
-.hero-plate .hp-heart .ico { width: 18px; height: 18px; fill: currentColor; stroke: none; filter: drop-shadow(0 1px 0 #000) drop-shadow(0 0 4px rgba(255, 80, 60, 0.55)); }
 .hero-plate .plate-name { grid-column: 2; grid-row: 1; height: auto; padding: 0 0 0 20px; gap: 6px; }
 .hero-plate .plate-name b { font: 400 15px/1 var(--display); color: #fff; letter-spacing: 0.02em; text-shadow: 0 2px 0 #000, 0 0 3px #000; }
-.hero-plate .plate-bar {
-  grid-column: 2; grid-row: 2; position: relative; height: 18px; margin: 0; border-radius: 999px; overflow: hidden;
-  background: linear-gradient(180deg, #120a0c, #2a1418); border: 0;
-  box-shadow: 0 0 0 2.5px var(--outline), inset 0 2px 3px rgba(0, 0, 0, 0.6), 0 3px 0 rgba(0, 0, 0, 0.45);
-  animation: none;
-}
-.hero-plate .plate-bar::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.06) 45%, transparent 55%); pointer-events: none; }
-.hero-plate .plate-bar > i { border-radius: 0; }
-.hero-plate .plate-bar > i.chip-bar { background: #ffe9c2; opacity: 0.85; }
-.hero-plate .plate-bar > i:not(.chip-bar) { background: linear-gradient(180deg, #8ef07a, #3fbf3a 60%, #2a9a2a); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
-.hero-plate[data-level='mid'] .plate-bar > i:not(.chip-bar) { background: linear-gradient(180deg, #ffe08a, #f2a82c 60%, #c97a10); }
-.hero-plate[data-level='low'] .plate-bar > i:not(.chip-bar) { background: linear-gradient(180deg, #ff9a7a, #e8432f 60%, #b8261a); }
-.hero-plate[data-level='low'] .plate-bar { animation: hp-glow 0.9s ease-in-out infinite; }
-@keyframes hp-glow { 50% { box-shadow: 0 0 0 2.5px var(--outline), inset 0 2px 3px rgba(0, 0, 0, 0.6), 0 3px 0 rgba(0, 0, 0, 0.45), 0 0 12px rgba(232, 67, 47, 0.8); } }
-.hero-plate .plate-bar > b { position: relative; z-index: 1; display: block; padding: 0 10px 0 20px; text-align: right; font: 400 12px/18px var(--display); letter-spacing: 0.03em; color: #fff; text-shadow: 0 1px 0 #000, 0 0 3px #000; }
 .hero-plate .plate-wb { grid-column: 2; grid-row: 3; padding-left: 20px; }
-#game-container[data-panel='full'] .hero-plate .hp-heart { width: 30px; height: 30px; }
-#game-container[data-panel='full'] .hero-plate .plate-bar { height: 15px; }
-#game-container[data-panel='full'] .hero-plate .plate-bar > b { line-height: 15px; font-size: 10.5px; }
 
 /* The ascension badge caps the health bar: the hero has no level, so ascensions are its rank. */
 .hero-plate .hero-rank {
