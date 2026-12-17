@@ -4535,8 +4535,11 @@ body.sk-dragging #skill-bar .skill[data-act="cast"] { outline: 2px dashed rgba(2
 .hero-plate .plate-name, .hero-plate .plate-purse, .hero-plate .plate-wb { grid-column: 1; padding-left: 0; }
 .hero-plate .plate-purse { margin-top: 4px; }
 .hero-plate .plate-wb { grid-row: 4; margin-top: 4px; }
-.plate-pops { position: static; grid-column: 1; grid-row: 3; gap: 10px; padding-left: 1px; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.25s, opacity 0.25s, margin-top 0.25s; }
-.plate-pops:has(.pp-pop.on) { max-height: 20px; margin-top: 4px; opacity: 1; }
-.plate-pops .pp-pop { opacity: 1; transform: none; transition: none; }
-.plate-pops .pp-pop:not(.on) { display: none; }
+/* The soul counts sit outside the layout, at the right edge under the menu button. Each slides in from
+   the side while some are coming in and slides back out after, so nothing else on screen moves. */
+.plate-pops { position: absolute; z-index: 6; right: 0; top: 58px; flex-direction: column; align-items: flex-end; gap: 6px; overflow: hidden; padding: 2px 0; }
+.plate-pops .pp-pop { padding: 5px 10px 5px 9px; border-radius: 12px 0 0 12px; background: rgba(8, 12, 18, 0.55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); opacity: 0; transform: translateX(105%); transition: transform 0.3s ease-in, opacity 0.3s; }
+.plate-pops .pp-pop.on { opacity: 1; transform: none; transition: transform 0.2s ease-out, opacity 0.1s; }
 #game-container[data-panel='full'] .hero-plate .plate-main { padding: 0; background: none; box-shadow: none; }
+
+.plate-pops .pp-slot { display: flex; }
