@@ -4543,3 +4543,5 @@ body.sk-dragging #skill-bar .skill[data-act="cast"] { outline: 2px dashed rgba(2
 #game-container[data-panel='full'] .hero-plate .plate-main { padding: 0; background: none; box-shadow: none; }
 
 .plate-pops .pp-slot { display: flex; }
+/* The panel only scrolls up and down: a bar that bleeds to its edges must never let it be dragged sideways. */
+#panel-scroll { overflow-x: hidden; }
