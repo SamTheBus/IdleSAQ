@@ -4496,3 +4496,52 @@ body.sk-dragging #skill-bar .skill[data-act="cast"] { outline: 2px dashed rgba(2
 
 /* a gear type with a new piece in the bag */
 .eq-kind.alert::after { content: ''; position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+
+/* =====================================================================================
+   The hero's plate without a health bar: the rate readout (damage per second, gold or kills
+   per minute) sits under the name, and soul counts pop up beside the gold only while some
+   are coming in.
+   ===================================================================================== */
+.hero-plate { position: relative; }
+.hero-plate .plate-rate { grid-column: 2; grid-row: 2; min-width: 0; padding-left: 18px; display: flex; align-items: center; pointer-events: none; }
+.plate-rate:empty { display: none; }
+.plate-rate .wv-wrap { gap: 4px; }
+.plate-rate .purse.wallet { padding: 1px 4px 6px 0; gap: 4px; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.plate-rate .purse.wallet b { font-size: 18px; }
+.plate-rate .purse.wallet .wv-unit { display: inline-flex; margin-left: 0; font-size: 9px; letter-spacing: 0.04em; white-space: nowrap; overflow: visible; }
+.plate-rate .wv-ico, .plate-rate .purse.wallet .coin-img { width: 17px; height: 17px; }
+.plate-rate .wv-ico .ico { width: 16px; height: 16px; }
+.plate-rate .wv-dots { left: 21px; transform: none; bottom: 0; }
+.plate-rate .wv-more { width: 22px; height: 22px; border-width: 1.5px; }
+.plate-rate .wv-more .ico { width: 12px; height: 12px; }
+.plate-rate .dps-menu { left: -46px; transform: none; }
+#canvas-top-hud:has(.dps-menu) { z-index: 7; }
+#game-container[data-panel='full'] .plate-rate, #game-container[data-panel='full'] .plate-pops { display: none; }
+.plate-pops { position: absolute; display: flex; align-items: center; gap: 10px; white-space: nowrap; pointer-events: none; }
+.plate-pops .pp-pop { display: inline-flex; align-items: center; gap: 4px; opacity: 0; transform: translateY(5px) scale(0.85); transition: opacity 0.4s, transform 0.4s; }
+.plate-pops .pp-pop.on { opacity: 1; transform: none; transition-duration: 0.15s; }
+.plate-pops img { width: 17px; height: 17px; flex: none; object-fit: contain; }
+.plate-pops b { font: 400 15px/1 var(--display); letter-spacing: 0.03em; color: #e6d9ff; text-shadow: 0 2px 0 #000, 0 0 3px #000; font-variant-numeric: tabular-nums; }
+.plate-pops .pp-lumens b { color: #fff3b0; }
+.loot-bit.lumen { filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.55)) drop-shadow(0 0 5px rgba(255, 230, 130, 0.8)); }
+/* One tidy column beside the ascension badge: name, rate, gold, all on the same left edge and in the
+   same plain type. No pill, no page dots, and the damage sources arrow is a bare caret. */
+.hero-plate .plate-main { row-gap: 4px; }
+.hero-plate .hero-rank { grid-row: 1 / span 3; align-self: center; }
+.hero-plate .plate-rate { padding-left: 20px; }
+.hero-plate .plate-purse { grid-column: 2; grid-row: 3; margin-top: 0; padding-left: 20px; }
+.hero-plate .plate-wb { grid-column: 2; grid-row: 4; }
+.plate-rate .purse.wallet, #control-bar .plate-rate .purse.wallet { padding: 0; gap: 4px; height: 19px; }
+.plate-rate .purse.wallet b { font-size: 16px; }
+.plate-rate .purse.wallet .wv-unit { font: 400 12px/1 var(--display); letter-spacing: 0.02em; text-transform: none; color: #b9c2d0; text-shadow: 0 2px 0 #000; align-self: flex-end; padding-bottom: 2px; }
+.plate-rate .wv-ico, .plate-rate .purse.wallet .coin-img { width: 19px; height: 19px; }
+.plate-rate .wv-dots { display: none; }
+.plate-rate .wv-more { width: 18px; height: 19px; background: none; border: 0; box-shadow: none; color: #b9c2d0; }
+.plate-rate .wv-more .ico { width: 14px; height: 14px; filter: drop-shadow(0 2px 0 #000); }
+/* No ascension badge on the battle screen (the Ascend tab and the profile's record say how many): the
+   name, rate and gold are three quiet lines in the corner. */
+.hero-plate .plate-main { grid-template-columns: minmax(0, 1fr); }
+.hero-plate .plate-name, .hero-plate .plate-rate, .hero-plate .plate-purse, .hero-plate .plate-wb { grid-column: 1; padding-left: 2px; }
+/* Gold right under the name, the rate under the gold. */
+.hero-plate .plate-purse { grid-row: 2; }
+.hero-plate .plate-rate { grid-row: 3; }
