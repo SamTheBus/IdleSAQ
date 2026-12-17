@@ -4545,3 +4545,8 @@ body.sk-dragging #skill-bar .skill[data-act="cast"] { outline: 2px dashed rgba(2
 .plate-pops .pp-slot { display: flex; }
 /* The panel only scrolls up and down: a bar that bleeds to its edges must never let it be dragged sideways. */
 #panel-scroll { overflow-x: hidden; }
+/* The box under a lesson that turns every lesson off. */
+#guide .gd-go { display: flex; justify-content: flex-end; margin-top: 8px; }
+#guide .gd-foot { margin-top: 12px; }
+#guide .gd-off { display: flex; align-items: center; gap: 6px; margin: 0 0 0 auto; padding: 4px 2px; background: none; border: 0; color: #8f9bb0; font: 600 11px system-ui, sans-serif; cursor: pointer; }
+#guide .gd-off i { width: 13px; height: 13px; flex: none; border: 1.5px solid #8f9bb0; border-radius: 3px; }
