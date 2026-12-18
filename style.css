@@ -3202,7 +3202,6 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
 .plate-purse b { font: 400 15px/1 var(--display); letter-spacing: 0.03em; color: #fff; text-shadow: 0 2px 0 #000, 0 0 3px #000; font-variant-numeric: tabular-nums; }
 .plate-purse .pp-gold b { color: #ffe08a; font-size: 16px; }
 .plate-purse .pp-souls b { color: #e6d9ff; }
-.plate-purse .pp-dust b { color: #bfe6ff; }
 #game-container[data-panel='full'] .plate-purse { display: none; }
 .hero-plate .plate-purse { grid-column: 1 / -1; grid-row: 3; width: max-content; margin-top: 1px; padding-left: 4px; }
 .hero-plate .plate-wb { grid-row: 4; }
