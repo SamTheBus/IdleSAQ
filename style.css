@@ -1403,6 +1403,8 @@ img.cur.altar-star { width: 58px; height: 58px; margin: 0; filter: drop-shadow(0
 .cmp-herolist li > .st:first-child { width: 15px; height: 15px; }
 .sc-emblem img { width: 26px; height: 26px; display: block; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
 .star-card:not(.lit) .sc-emblem img { opacity: 0.55; filter: grayscale(0.5) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); }
+.star-card .sc-emblem { width: 40px; height: 40px; }
+.star-card .sc-emblem img { width: 34px; height: 34px; }
 
 /* ---------- Equipment: one gear type at a time ---------- */
 .eqv { display: flex; flex-direction: column; gap: 12px; }
@@ -4047,7 +4049,8 @@ button.lb-row:active { transform: scale(0.99); }
   #panel .discover-card { padding: 6px 9px; margin-bottom: 6px; border-radius: 12px; }
   #panel .star-grid { gap: 6px; }
   #panel .star-card { padding: 8px; gap: 4px; border-radius: 12px; }
-  #panel .star-card .sc-emblem { width: 28px; height: 28px; }
+  #panel .star-card .sc-emblem { width: 36px; height: 36px; }
+  #panel .star-card .sc-emblem img { width: 30px; height: 30px; }
   #panel .star-card .sc-desc { font-size: 11px; line-height: 1.3; }
   #panel .star-card .btn, #panel .star-card .sc-done { min-height: 32px; }
 
@@ -4549,3 +4552,40 @@ body.sk-dragging #skill-bar .skill[data-act="cast"] { outline: 2px dashed rgba(2
 #guide .gd-foot { margin-top: 12px; }
 #guide .gd-off { display: flex; align-items: center; gap: 6px; margin: 0 0 0 auto; padding: 4px 2px; background: none; border: 0; color: #8f9bb0; font: 600 11px system-ui, sans-serif; cursor: pointer; }
 #guide .gd-off i { width: 13px; height: 13px; flex: none; border: 1.5px solid #8f9bb0; border-radius: 3px; }
+
+/* ---------- Ascend: relics as slim rows, the set you are finding, and the Collection ---------- */
+.relic-box { margin-top: 8px; padding: 10px; border-radius: 14px; background: linear-gradient(180deg, var(--panel-a), var(--panel-b)); border: 1px solid #222c3a; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35); }
+.rb-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.rb-head > .rr-name { flex: 1; }
+.rb-head .btn { flex: none; margin: 0; min-height: 36px; }
+.rb-lab { flex: 1; min-width: 0; font: 800 9.5px var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: #8f9ab0; }
+.find-box { border-style: dashed; border-color: color-mix(in srgb, var(--c) 45%, #222c3a); background: radial-gradient(80% 120% at 0% 0%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%), linear-gradient(180deg, var(--panel-a), var(--panel-b)); }
+.find-box.can { border-style: solid; border-color: color-mix(in srgb, var(--c) 70%, #222c3a); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 22%, transparent); }
+.rs-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.rs-slot { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; border: 1px dashed #3a4256; background: #0a0f16; color: #4a5468; font: 800 15px var(--font); }
+.relic-box .sc-emblem { width: 36px; height: 36px; }
+.relic-box .sc-emblem img { width: 30px; height: 30px; }
+.rb-chips { margin: 9px 0 2px; }
+.relic-row { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 7px 4px; border-top: 1px solid #1c2431; cursor: pointer; border-radius: 8px; }
+.relic-rows .relic-row:first-child { border-top-color: transparent; }
+.relic-row.open, .relic-row.fresh { background: color-mix(in srgb, var(--c) 8%, transparent); }
+.relic-row.fresh { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent); }
+.relic-row .sc-new { top: -6px; left: 2px; right: auto; }
+.rr-name { display: flex; flex-direction: column; min-width: 0; }
+.rr-name b { font: 700 13.5px/1.15 var(--serif); color: var(--parch); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rr-name small { font: 700 10px/1.3 var(--font); color: #7d8799; font-variant-numeric: lining-nums; }
+.rr-val { display: flex; flex-direction: column; align-items: flex-end; font: 700 11px/1.25 var(--font); color: #aab4c4; font-variant-numeric: lining-nums; white-space: nowrap; }
+.rr-val b { color: #7ee2a8; }
+.rr-val small { font: 800 9.5px var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--c); }
+.relic-row .btn { margin: 0; min-height: 34px; padding: 0 9px; font-size: 11.5px; white-space: nowrap; }
+.rr-done { display: grid; place-items: center; width: 34px; height: 34px; color: var(--c); }
+.rr-done .ico { width: 14px; height: 14px; }
+.rr-desc { grid-column: 1 / -1; margin: 0; padding: 0 2px 2px 44px; font-size: 11.5px; line-height: 1.35; color: #aab4c4; }
+.rb-none { margin: 10px 0 4px; font-size: 11.5px; color: #7d8799; text-align: center; }
+.relic-coll { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.rc-set > small { display: flex; justify-content: space-between; margin-bottom: 6px; font: 800 9.5px var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: #5b6577; }
+.rc-set > small i { font-style: normal; color: #8f9ab0; font-variant-numeric: lining-nums; }
+.rc-set > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.relic-box .sc-emblem.ghost { border-color: #263142; box-shadow: none; background: #0a0f16; }
+.relic-box .sc-emblem.ghost img { width: 26px; height: 26px; filter: brightness(0) drop-shadow(0 0 1px rgba(168, 85, 247, 0.6)); opacity: 0.85; }
+.offer-line .offer-grid { margin-top: 9px; }
