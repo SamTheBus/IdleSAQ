@@ -124,7 +124,7 @@ ${[0,60,120,180,240,300].map(e=>`<path d="M126 66L150 90L174 66M132 102L150 120L
   </div>`}function $tt(e){let t=e1.filter(o=>o.kind==="starter"),a=[["First finds",t],...j4.map((o,r)=>["Set "+(r+1),o.map(i=>e2[i])])],l=e1.filter(o=>o.kind!=="starter"&&!j4.some(r=>r.includes(o.id)));return l.length&&a.push(["Others",l]),`<div class="relic-coll">${a.map(([o,r])=>{let i=r.filter(s=>vc(e,s.id)).length;return`<div class="rc-set"><small>${o}<i>${i} / ${r.length}</i></small><div>${r.map(s=>vc(e,s.id)?`<span class="sc-emblem" title="${ue(s.name)}">${q5(s.id)}</span>`:`<span class="sc-emblem ghost" title="Not found yet">${q5(s.id)}</span>`).join("")}</div></div>`}).join("")}</div>`}function Rtt(e,t){let a=e.gate?.level??0,l=K2(r=>Ux(r),a,t,e.res.stardust),o=Q5(e);return`<div class="star-card offer-card lit${l.can?" can":""}" style="--c:#c084fc">
     <div class="sc-top"><span class="sc-emblem">${ke("ascend")}</span>
       <div class="sc-name"><b>Offering</b><small>Level ${a}</small></div></div>
-    <p class="sc-desc">+${pt(y8.per,0)} Stardust from every ascension per level. Each level also adds ${pt(M8,1)} damage.</p>
+    <p class="sc-desc">+${pt(y8.per,0)} Stardust from every ascension per level. Each level also adds ${pt(M8,1)} relic damage.</p>
     ${ipe(t8(o),t8(Bj(a+Math.max(1,l.n))),!1)}
     ${ht(`${l.n>1?"+"+l.n+" ":""}${lo(ga.stardust(),ne(l.cost))}`,"offer",String(l.n),{cls:l.can?"primary":"",off:!l.can})}
   </div>`}function fpe(e,t){let a=V4(e),l=pS(e),o=e.stats.ascensions>0||!e.res.stardust.isZero();if(!a&&!o){let T=Math.min(1,e.frontier/be.ascendStage);return`<div class="altar sealed">
